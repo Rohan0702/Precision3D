@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Precision3D | Preview & Mockup Confirmation</title>
+
+  <!-- Tailwind CDN (must come before tailwind.config.js) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols (single load — original had duplicate) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Shared Tailwind design tokens -->
+  <script src="tailwind.config.js"></script>
+
+  <!-- Shared custom styles -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+  <!-- Top Nav -->
+  <nav class="sticky top-0 z-50 glass-panel border-b border-outline-variant/15 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <span class="font-headline text-2xl font-bold tracking-tight text-primary">Precision3D</span>
+      <div class="hidden md:flex items-center gap-6">
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="#">Gallery</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="create.html">Create</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="tracking.html">Tracking</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="bg-surface-container-highest px-4 py-2 rounded-full flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm text-outline">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm w-48 p-0" placeholder="Search orders..." type="text"/>
+      </div>
+      <button class="p-2 text-on-surface">
+        <span class="material-symbols-outlined">shopping_cart</span>
+      </button>
+      <div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden border border-outline-variant/20">
+        <img
+          class="w-full h-full object-cover"
+          alt="User Profile"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGP4m6i17zKqEO2fokflSgFOfSRoKC4KzJjShQnAXBbb0krt8IACsWMPyH8j1l740uSkpHiPHgMUgy0Cn4cnguo3mBDX-cjtOfJluDqfCLJ1tB-0kOnXZmTShVLL7M-ixbvwm097k6YsZ1f4eSMfo63Vp9gHioZieMjJws456SGX_tjgeRgRrVwJym1wuX6lAlxuqdkzDRnGbVxsijVR9urQbQpPiRvQ5ixQs3JU7naAiqUMTXHOH-_jgBXh4ZoV_neErGJA97GFc"
+        />
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+
+    <!-- Page Header -->
+    <header class="mb-12">
+      <span class="text-secondary font-semibold tracking-widest uppercase text-xs">Stage 04: Final Verification</span>
+      <h1 class="font-headline text-5xl md:text-7xl font-bold mt-4 tracking-tighter text-primary">Preview &amp; Mockup</h1>
+      <p class="text-on-surface-variant mt-4 max-w-2xl text-lg">
+        Review your high-fidelity 3D render. This simulation uses your selected Material (Resin-Grade Alpha) and lighting conditions to match industrial production standards.
+      </p>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Large Preview + Thumbnails -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Main Preview Viewport -->
+        <div class="relative group aspect-[4/3] bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+          <img
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            alt="High quality 3D render of a technical mechanical part"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5M0fxcl_llIDGHHj_Co5qsscD-r43EsQ-Hj9DmtjBhGHRelY7GM0V-TO3dogm_mnc3qlHwLQH5iH-E96iJ_vg3ReY9hn1D0wgRUnoyTGdyB4fBEqRyD40wMgNLLdDJpcoMxKedA3KoI38IMCWEtNVgjP-8HoV9B2BHxt8wbpVKnbZOtIByls3s1nmkCdyOZ5zVpIy2cksXWvEY3hir7fT5ajLmw--fipf65fZL1boBTtIdVqNiyvkxJnvSIWGkF0MGzx3MFrmztI"
+          />
+
+          <!-- Overlay Controls -->
+          <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+            <div class="glass-panel p-4 rounded-lg flex gap-4 border border-white/20">
+              <div class="text-center">
+                <span class="block text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Zoom</span>
+                <span class="font-headline text-lg">100%</span>
+              </div>
+              <div class="w-px h-8 bg-outline-variant/30"></div>
+              <div class="text-center">
+                <span class="block text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Angle</span>
+                <span class="font-headline text-lg">45° XY</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary border border-white/20">
+                <span class="material-symbols-outlined">refresh</span>
+              </button>
+              <button class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary border border-white/20">
+                <span class="material-symbols-outlined">fullscreen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Material Tag -->
+          <div class="absolute top-6 left-6">
+            <div class="bg-primary text-white px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+              RESIN-GRADE ALPHA : MATTE
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail Gallery -->
+        <div class="grid grid-cols-4 gap-4">
+          <div class="aspect-square bg-surface-container-highest rounded-lg overflow-hidden border-2 border-secondary">
+            <img
+              class="w-full h-full object-cover opacity-80"
+              alt="Detail shot of 3D printed mechanical joint"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdAhoNuCv2eTBAMFa4dztKG37lVz4N_A9JJbd5vieHP-7VDeScJ2FOw2yp78kIyqRDR9P3WDSvRczCsQIwPxrPzlhIzBdfJV96eWeAW6Kxy6vEtK3mKOray644OhwBAQIUGNh7L3z_fwLYwTXkNCPNO78PUOty0i3jhfflfBtYKqRda2H3VODgd4uEDJODOOnaxM_TYdET0dgxyyra3a_RmITq6q4RzjFRpycrZjZKf7DuVj6Ic5TgS0OKTOnMvYHUNjw1IVrXo0U"
+            />
+          </div>
+          <div class="aspect-square bg-surface-container-highest rounded-lg overflow-hidden">
+            <img
+              class="w-full h-full object-cover hover:opacity-80 transition-opacity cursor-pointer"
+              alt="Isometric view of the industrial model"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSqpEf6hT1xa2ErHbbRR-RgaAtMXX21Z7NMA-DMughU1-0SiGdCrigo_EEt-X0P1g9ESAJiU1MqYEt5T96WcNJ1nsiEU7LZX5htymClHcSrgV0eRlfKCg6ef9TV_x4nvt4k2avOVcgG2GhaOW77CpJrHXupSuRfAHVGdrYs8jeO9yCabt-d-QNFoBCAd8ONT7Za5uz3lkprYkBxI08Gs5kuUOkQGfR7f44RxtLjtPIayVSvWr_mQTqhRap6FDsPkSD8YmEGGOsGIM"
+            />
+          </div>
+          <div class="aspect-square bg-surface-container-highest rounded-lg overflow-hidden">
+            <img
+              class="w-full h-full object-cover hover:opacity-80 transition-opacity cursor-pointer"
+              alt="Top down view of the 3D model blueprint"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqE1KH3Er8sNhhkHcCuJDGbhhZhpTcVgKELxdFnGWi51xk7-Je8qVHlzIDnMY2aaZFna_tq-18ZPSAG-cIs5_vhG3ZLNwBznE1txGm1gUMaK1l3jZ-bXSvlvY43ZtpwtmmfioZBHBoP5PTNzIHSao0_vcakP-x3jsjL81G4QToWKJ7WuYdrmXnbaB3PaJPKnI686ui8PDfwLmC1LPsX86mtfGtqq-8mSuFR2jKKU8Z-qHSofrHOs4aGa2ssptO9xXjhu5EeNDB76Q"
+            />
+          </div>
+          <div class="aspect-square bg-surface-container-highest rounded-lg flex items-center justify-center border border-dashed border-outline-variant">
+            <div class="text-center">
+              <span class="material-symbols-outlined text-outline">add_circle</span>
+              <span class="block text-[10px] mt-1 text-outline-variant font-bold uppercase">Add View</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Specs, Timeline, Confirm -->
+      <aside class="lg:col-span-4 space-y-8">
+
+        <!-- Technical Specs -->
+        <div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+          <h3 class="font-headline text-xl font-bold mb-6 text-primary">Technical Specs</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+              <span class="text-on-surface-variant text-sm">Volume</span>
+              <span class="font-medium text-sm">245.8 cm³</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+              <span class="text-on-surface-variant text-sm">Layer Height</span>
+              <span class="font-medium text-sm">50 Microns</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+              <span class="text-on-surface-variant text-sm">Material Finish</span>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+                <span class="font-medium text-sm">Matte Inky Blue</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+              <span class="text-on-surface-variant text-sm">Estimated Weight</span>
+              <span class="font-medium text-sm">112g</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manufacturing Timeline -->
+        <div class="bg-primary text-white p-8 rounded-xl shadow-xl relative overflow-hidden">
+          <div class="absolute -right-4 -top-4 opacity-10">
+            <span class="material-symbols-outlined text-[120px]">local_shipping</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold mb-6">Manufacturing Timeline</h3>
+          <div class="space-y-6 relative">
+            <div class="absolute left-[7px] top-2 bottom-2 w-0.5 bg-on-primary-container/30"></div>
+
+            <div class="relative flex gap-4">
+              <div class="w-4 h-4 rounded-full bg-tertiary-fixed shrink-0 mt-1 z-10 border-4 border-primary"></div>
+              <div>
+                <p class="text-sm font-bold">Confirmation Phase</p>
+                <p class="text-xs text-on-primary-container">Today, 14:00 PM</p>
+              </div>
+            </div>
+            <div class="relative flex gap-4">
+              <div class="w-4 h-4 rounded-full bg-on-primary-container/50 shrink-0 mt-1 z-10 border-4 border-primary"></div>
+              <div>
+                <p class="text-sm font-bold opacity-60">Slicing &amp; Tooling</p>
+                <p class="text-xs text-on-primary-container opacity-60">Estimated: Tomorrow</p>
+              </div>
+            </div>
+            <div class="relative flex gap-4">
+              <div class="w-4 h-4 rounded-full bg-on-primary-container/50 shrink-0 mt-1 z-10 border-4 border-primary"></div>
+              <div>
+                <p class="text-sm font-bold opacity-60">Printing Cycle</p>
+                <p class="text-xs text-on-primary-container opacity-60">Est: Dec 24 - Dec 26</p>
+              </div>
+            </div>
+            <div class="relative flex gap-4">
+              <div class="w-4 h-4 rounded-full bg-on-primary-container/50 shrink-0 mt-1 z-10 border-4 border-primary"></div>
+              <div>
+                <p class="text-sm font-bold opacity-60">Estimated Delivery</p>
+                <p class="text-xs text-on-primary-container opacity-60">Dec 28, 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Approval & CTA -->
+        <div class="bg-surface-container-lowest p-8 rounded-xl border border-secondary/20 shadow-md">
+          <label class="flex items-start gap-4 cursor-pointer group mb-8">
+            <div class="relative mt-1">
+              <input id="approve-checkbox" class="peer h-6 w-6 rounded border-outline-variant text-secondary focus:ring-secondary transition-all" type="checkbox"/>
+              <span class="material-symbols-outlined absolute inset-0 text-white opacity-0 peer-checked:opacity-100 flex items-center justify-center pointer-events-none text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+            <span class="text-on-surface leading-tight text-sm font-medium">
+              I approve this mockup and confirm that the material, finish, and dimensions match my design specifications for manufacturing.
+            </span>
+          </label>
+          <button id="proceed-btn" class="w-full kinetic-gradient text-white py-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition-all">
+            Proceed to Production
+            <span class="material-symbols-outlined">rocket_launch</span>
+          </button>
+          <p class="text-center text-[11px] text-on-surface-variant mt-4 font-medium uppercase tracking-widest">
+            Secure Industrial Encryption Active
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Completed Projects Gallery -->
+    <section class="mt-24">
+      <h2 class="font-headline text-3xl font-bold mb-10 text-primary">Completed Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="group cursor-pointer">
+          <div class="aspect-video bg-surface-container-low rounded-xl overflow-hidden mb-4">
+            <img
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              alt="Brushed aluminum 3D printed camera bracket"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbkVPwmVg1G8CABJtMihwMsndzmYHL1PFSMZkaAxpgFE1WXQc2gOrxzN8E1Iitu5vC7l1Jcb8njiJXZ-BLksmIwk5xR0xxoQYVi-Ky-jm0j-AgTXs4ODuPQQIuADfpiQjvhbKVzxxs8-KOZ-XNDQuxsiEXpC4mmEYKs8eVtN98OJe0mDxvsp6_ghjsRmmZ6QjNEiwV1H03Ni_p_zntX8i5iwOP-VJT6SsuJ5ITa7isdn24el7aXTxgRzXKPr04QJfJ2hwMmj7lmzo"
+            />
+          </div>
+          <h4 class="font-headline font-bold text-lg">Aerospace Bracket V4</h4>
+          <p class="text-sm text-on-surface-variant">Carbon Fiber Reinforced PLA</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div class="aspect-video bg-surface-container-low rounded-xl overflow-hidden mb-4">
+            <img
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              alt="High precision resin jewelry casting"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Tvnjnk44_ORWnmmtJMRKSQfxLvMBf6rHhCcNiM4tavyQCP7bVjT9_pohmkOGSiNxRUYy90_1n-JkdjLfapyZiaU3IPah3uRPJPcUaMJGHOX494yaaiktIxcjeySI6dzI-AYPmpUE4lR9M2s1xHhlDE2N_0nynSmUyemksdLf_GfjKTnth4F477Z2Oz0o2z6iq2dz3M3NAMc-y83OR7iAaXwKFro1YaIJ0UI193FD-Nn0h3UnI-p2d1jSmrqEzPIrVQ_FmPlLvCg"
+            />
+          </div>
+          <h4 class="font-headline font-bold text-lg">Bio-Medical Stent Prototype</h4>
+          <p class="text-sm text-on-surface-variant">Surgical Grade Resin</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div class="aspect-video bg-surface-container-low rounded-xl overflow-hidden mb-4">
+            <img
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              alt="Electronic enclosure with translucent finish"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg4tbZuO0CtcXvm_XYr8_y35G6j5tVZhe-a5ZdmJFqx70u1SQ1Kw5bjzDcXZvxlU5VLArXYlaTXAadm42AGLW1uHD144z2EflG0TnQ28Dl8SwDxWpP3qcKqZtfnKRky8_gC1hFhSsDtbZQsLPq38BdB424RIp59RpoM-WBFpWvv4lN8UiN4Zjs9r4dUdiwvIPNDoW1BnM1b7MT719Cgs9s6QzzGa5hDWO5WklCo_3usUFx6NncCIXYb0EsTKLfUbZrv4C4Ahxqzfc"
+            />
+          </div>
+          <h4 class="font-headline font-bold text-lg">IoT Sensor Housing</h4>
+          <p class="text-sm text-on-surface-variant">Industrial Nylon-12</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary py-16 px-6 mt-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-center md:text-left">
+        <span class="font-headline text-2xl font-bold block mb-2">Precision3D</span>
+        <p class="text-on-primary-container text-sm">Industrial Grade Additive Manufacturing</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-8">
+        <a class="text-sm hover:text-secondary-fixed-dim transition-colors" href="#">Tech Specs</a>
+        <a class="text-sm hover:text-secondary-fixed-dim transition-colors" href="#">Support</a>
+        <a class="text-sm hover:text-secondary-fixed-dim transition-colors" href="#">Terms of Service</a>
+        <a class="text-sm hover:text-secondary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+      </div>
+      <div class="text-xs text-on-primary-container">
+        © 2024 Precision3D Printing. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Nav (Mobile Only) -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-outline-variant/20 px-4 py-3 z-50">
+    <div class="flex justify-around items-center">
+      <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="index.html">
+        <span class="material-symbols-outlined">home</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+        <span class="material-symbols-outlined">grid_view</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Gallery</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="create.html">
+        <span class="material-symbols-outlined text-3xl">add_circle</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Create</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="tracking.html">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Tracking</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Shared JS -->
+  <script src="main.js"></script>
+</body>
+</html>

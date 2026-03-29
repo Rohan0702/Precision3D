@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Checkout | Precision3D</title>
+
+  <!-- Tailwind CDN (must come before tailwind.config.js) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols (single load — original had duplicate) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Shared Tailwind design tokens -->
+  <script src="tailwind.config.js"></script>
+
+  <!-- Shared custom styles -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+  <!-- Top Nav -->
+  <nav class="sticky top-0 z-50 glass-panel px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <span class="text-2xl font-bold font-headline tracking-tighter text-primary">Precision3D</span>
+      <div class="hidden md:flex gap-6">
+        <a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+        <a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Gallery</a>
+        <a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="create.html">Create</a>
+        <a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="tracking.html">Tracking</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+      </button>
+      <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+        <img
+          alt="User Profile"
+          class="w-full h-full object-cover"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBb1tHwz0JTg9sdW3SnllqnChoOTfvNu5DfxwhJw_ugb3r49Ja9-Ht130ZJb1hbcwQkSHnTMQQl_J7SaFsNFUXeu9JKSF93Xb1q9X6-c0niFkn1hXqxjrkrhfnf8I7RFwbeu1eFMRyhASBBiisVQqWqndw6Y6do3qOZKPX1XtJTr3ofEWD-W1wdsDO7r2VGIIYXxXWOo5zx7ih-iU81A7Att1ud_Xm43iwbGyqmn6FNVLWIK_zJ9F3jxY6-tWrFYyN8WRTfqZLbs8"
+        />
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+
+    <!-- Page Header -->
+    <header class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Secure Checkout</h1>
+      <p class="text-on-surface-variant max-w-2xl">Finalize your high-precision custom 3D order. Your technical specifications are secured and ready for manufacturing.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+      <!-- Left: Shipping + Payment -->
+      <section class="lg:col-span-7 space-y-12">
+
+        <!-- Step 1: Shipping -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">1</span>
+            <h2 class="text-xl font-bold">Shipping Information</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">First Name</label>
+              <input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="John" type="text"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Last Name</label>
+              <input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="Doe" type="text"/>
+            </div>
+            <div class="md:col-span-2 space-y-1">
+              <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Street Address</label>
+              <input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="123 Industrial Parkway" type="text"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">City</label>
+              <input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="Neo Tech City" type="text"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Postal Code</label>
+              <input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="10101" type="text"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">2</span>
+            <h2 class="text-xl font-bold">Payment Method</h2>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+            <div class="flex items-center justify-between mb-8">
+              <div class="flex gap-4">
+                <div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/20">
+                  <span class="material-symbols-outlined text-on-surface-variant">credit_card</span>
+                </div>
+                <div>
+                  <p class="font-medium">Credit or Debit Card</p>
+                  <p class="text-xs text-on-surface-variant">Encrypted secure transaction</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <div class="w-8 h-5 bg-primary-container rounded-sm"></div>
+                <div class="w-8 h-5 bg-secondary-container rounded-sm"></div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Card Number</label>
+                <input class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Expiry Date</label>
+                  <input class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="MM/YY" type="text"/>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">CVC</label>
+                  <input class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container transition-all" placeholder="123" type="text"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="p-6 bg-tertiary-fixed/10 rounded-xl border border-tertiary-fixed/30 flex gap-4 items-start">
+          <span class="material-symbols-outlined text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">lock</span>
+          <div>
+            <p class="text-sm font-semibold text-on-tertiary-fixed-variant">Secure Industrial Grade Encryption</p>
+            <p class="text-xs text-on-tertiary-fixed-variant/80">Your payment and design data are protected by AES-256 bit encryption and secure tunneling protocols.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Order Summary -->
+      <aside class="lg:col-span-5 sticky top-32">
+        <div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+          <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+            Order Summary
+            <span class="text-sm font-normal text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded-full">1 Item</span>
+          </h2>
+
+          <!-- Order Item -->
+          <div class="flex gap-6 mb-10 group">
+            <div class="w-32 h-32 bg-surface-container-highest rounded-xl overflow-hidden border border-outline-variant/20 relative">
+              <img
+                alt="Custom 3D Model"
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA7QWfUX-AiwmvFcMfzdc6fB0u6cLG6t59dNSKA5BnkUyYJE7DAtXX4qnd3DFxcu_ZLoeYfxz0oFWzq7mek3pPR_EBN7X8v_tiqsT7dWSbh51FbpfjxgXdX3s_999R8Hf61S2F8dZ3dV7nB5C8S-KEi5ImE1SyBuNYOBqtN9dhTNz_LBrNB1ybCcXMf_Xklr3PlBUlYIAJR_xt6JEJv5GTqPYrKpFnhlVUoCbsMm50u_Jdn3hKmOChpXBT7J6i4C70rF_OOBGyfaY"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <p class="font-bold text-lg">Hyper-Linkage V2</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] uppercase font-bold tracking-widest bg-primary text-on-primary px-2 py-1 rounded">Carbon Fiber PLA</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded">0.1mm Precision</span>
+              </div>
+              <div class="pt-2 flex items-center justify-between">
+                <p class="text-sm text-on-surface-variant">Quantity: 1</p>
+                <p class="font-headline font-bold">$149.00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="space-y-4 border-t border-outline-variant/20 pt-8 mb-8">
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Subtotal</span>
+              <span class="font-medium">$149.00</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Precision Logistics</span>
+              <span class="font-medium text-on-tertiary-fixed-variant">FREE</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Tax Estimation</span>
+              <span class="font-medium">$12.42</span>
+            </div>
+            <div class="pt-4 flex justify-between items-end">
+              <div>
+                <p class="text-xs uppercase font-bold tracking-widest text-on-surface-variant">Total Investment</p>
+                <p class="text-4xl font-headline font-bold text-primary">$161.42</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Info -->
+          <div class="mb-8 p-4 bg-surface-container-highest rounded-lg border border-outline-variant/30">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+              <p class="text-sm font-bold">Estimated Delivery</p>
+            </div>
+            <div class="flex items-end justify-between">
+              <p class="text-lg font-headline font-medium">Nov 24 — Nov 26</p>
+              <p class="text-xs text-on-surface-variant">Neo Tech Hub Distribution</p>
+            </div>
+          </div>
+
+          <!-- Confirm CTA -->
+          <button class="w-full py-4 bg-gradient-to-r from-secondary to-secondary-container text-on-secondary font-bold rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:scale-[0.98] flex items-center justify-center gap-2 group">
+            <span>Confirm and Finalize Order</span>
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </button>
+          <p class="text-center text-[10px] text-on-surface-variant mt-6 uppercase tracking-widest">
+            By clicking confirm, you agree to our <a class="underline" href="#">Terms of Service</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary-container py-20 px-6 mt-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="space-y-6">
+        <span class="text-2xl font-bold font-headline tracking-tighter text-on-primary">Precision3D</span>
+        <p class="text-sm leading-relaxed max-w-xs opacity-70">Elevating industrial manufacturing through the lens of precision 3D printing and architectural design intelligence.</p>
+      </div>
+      <div>
+        <h4 class="font-headline font-bold text-on-primary mb-6">Navigation</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a class="hover:text-on-primary transition-colors" href="#">Tech Specs</a></li>
+          <li><a class="hover:text-on-primary transition-colors" href="#">Support</a></li>
+          <li><a class="hover:text-on-primary transition-colors" href="#">Terms of Service</a></li>
+          <li><a class="hover:text-on-primary transition-colors" href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-headline font-bold text-on-primary mb-6">Process</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a class="hover:text-on-primary transition-colors" href="#">Material Science</a></li>
+          <li><a class="hover:text-on-primary transition-colors" href="#">Lab Protocols</a></li>
+          <li><a class="hover:text-on-primary transition-colors" href="#">Industrial Standards</a></li>
+        </ul>
+      </div>
+      <div class="space-y-6">
+        <h4 class="font-headline font-bold text-on-primary mb-6">Newsletter</h4>
+        <div class="relative">
+          <input class="w-full bg-primary-container border border-outline/20 rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-secondary outline-none" placeholder="blueprint@lab.com" type="email"/>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-20 mt-20 border-t border-outline/10 flex flex-col md:flex-row justify-between items-center gap-6">
+      <p class="text-xs opacity-50">© 2024 Precision3D Printing. All rights reserved.</p>
+      <div class="flex gap-8">
+        <span class="material-symbols-outlined opacity-50 cursor-pointer hover:opacity-100 transition-opacity">language</span>
+        <span class="material-symbols-outlined opacity-50 cursor-pointer hover:opacity-100 transition-opacity">settings</span>
+        <span class="material-symbols-outlined opacity-50 cursor-pointer hover:opacity-100 transition-opacity">verified_user</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script src="main.js"></script>
+</body>
+</html>

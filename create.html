@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+  <title>Precision3D — Create</title>
+  <style>
+    @keyframes spin-slow   { to { transform: rotate(360deg); } }
+    @keyframes pulse-ring  { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.08)} }
+    @keyframes fade-in-up  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+    .spin-slow    { animation: spin-slow 7s linear infinite; }
+    .pulse-ring   { animation: pulse-ring 2s ease-in-out infinite; }
+    .fade-in-up   { animation: fade-in-up .35s ease forwards; }
+    .drop-active  { border-color:#9d4300 !important; background:rgba(253,118,26,.07) !important; }
+
+    #three-canvas { display:block; width:100% !important; height:100% !important; }
+
+    .badge-stl { background:#0c1427; color:#fff; }
+    .badge-obj { background:#002f2a; color:#89f5e7; }
+    .badge-img { background:#fd761a; color:#fff; }
+
+    .left-panel::-webkit-scrollbar       { width:4px; }
+    .left-panel::-webkit-scrollbar-thumb { background:#c5c6cd; border-radius:99px; }
+
+    .stat-card { transition: background .2s, transform .2s; }
+    .stat-card:hover { background:#dce9ff; transform:translateY(-2px); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+
+  <!-- Nav -->
+  <nav class="sticky top-0 z-50 glass-panel border-b border-outline-variant/15 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <span class="text-xl font-bold font-headline tracking-tight text-primary">Precision3D</span>
+      <div class="hidden md:flex items-center gap-6">
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="#">Gallery</a>
+        <a class="text-sm font-medium text-secondary" href="create.html">Create</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="tracking.html">Tracking</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center bg-surface-container-highest px-3 py-1.5 rounded-lg border border-outline-variant/20">
+        <span class="material-symbols-outlined text-sm mr-2">search</span>
+        <input class="bg-transparent border-none text-xs focus:ring-0 w-32 md:w-48" placeholder="Search projects..." type="text"/>
+      </div>
+      <button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined">shopping_cart</span>
+      </button>
+      <div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+        <img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRijVBYj42_OFcecHU9OgSZ4lDefFAeuCROaG7R9Zk5voiYZxL2d8mvktIirCL-CLW4xRvclQ3BEW8jT1e9f_JRkc713V3-xtL9DJO6CYcbV9fH4zunIY3rzyCJanrJDQqGE2StUEPHZB0qfKkUFyIXEXctCVBGnN0Nthcyn8MI_LRcEZ7b1y4YyK2p-iKXE9qgWmPQ28AhJhBng3xpTQO8Wg06emnX6H4KZYRXNi7VT_3sILvEa_b3rGc69qtVnAl7Ia2ip_zjeY"/>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main split -->
+  <main class="flex-grow flex flex-col lg:flex-row overflow-hidden" style="height:calc(100vh - 72px)">
+
+    <!-- ═══ LEFT PANEL ═══ -->
+    <section class="left-panel w-full lg:w-[46%] overflow-y-auto p-6 md:p-10 lg:p-12 flex flex-col gap-8 border-r border-outline-variant/10">
+
+      <header class="fade-in-up">
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold mb-3 tracking-wide">CREATION HUB</div>
+        <h1 class="text-4xl font-bold font-headline leading-tight mb-2">Upload Your <br/><span class="text-secondary">3D File</span></h1>
+        <p class="text-on-surface-variant text-sm leading-relaxed max-w-sm">Drop an STL, OBJ, JPG or PNG — it appears live in the preview panel instantly.</p>
+      </header>
+
+      <!-- Drop Zone -->
+      <div id="drop-zone" class="relative flex flex-col items-center justify-center p-10 border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low cursor-pointer transition-all duration-300 group" style="min-height:210px">
+        <div class="relative w-20 h-20 mb-5">
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-outline-variant spin-slow opacity-40"></div>
+          <div class="absolute inset-2 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined text-primary text-3xl" id="drop-icon">upload_file</span>
+          </div>
+        </div>
+        <p class="text-base font-semibold mb-1" id="drop-label">Drop file here or browse</p>
+        <p class="text-xs text-on-surface-variant mb-5 text-center">STL · OBJ · JPG · PNG &nbsp;|&nbsp; Max 500 MB</p>
+        <button id="browse-btn" class="px-6 py-2.5 bg-primary text-on-primary rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors">Browse Files</button>
+        <input id="file-input" type="file" accept=".stl,.obj,.jpg,.jpeg,.png" class="hidden"/>
+      </div>
+
+      <!-- File info card -->
+      <div id="file-card" class="hidden fade-in-up bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/10">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary text-xl" id="file-icon">description</span>
+            <div>
+              <p class="text-sm font-semibold leading-none mb-0.5" id="file-name">—</p>
+              <p class="text-[10px] text-on-surface-variant" id="file-size">—</p>
+            </div>
+          </div>
+          <span id="file-badge" class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded badge-stl">STL</span>
+        </div>
+        <div class="px-5 py-3">
+          <div class="flex justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant" id="progress-label">Starting…</span>
+            <span class="text-[10px] font-bold text-secondary" id="progress-pct">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-secondary rounded-full transition-all duration-200" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="remove-btn" class="w-full py-2.5 text-xs font-semibold text-error hover:bg-error-container/20 transition-colors">✕ Remove File</button>
+      </div>
+
+      <!-- Dimension stats -->
+      <div id="stats-row" class="hidden fade-in-up grid grid-cols-3 gap-3">
+        <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+          <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mb-1">Width</p>
+          <p class="font-headline font-bold text-lg text-primary" id="stat-x">—</p>
+        </div>
+        <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+          <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mb-1">Depth</p>
+          <p class="font-headline font-bold text-lg text-primary" id="stat-y">—</p>
+        </div>
+        <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+          <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mb-1">Height</p>
+          <p class="font-headline font-bold text-lg text-primary" id="stat-z">—</p>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 bg-surface-container-lowest rounded-xl border-l-4 border-secondary-container shadow-sm">
+          <h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Mesh Tip</h3>
+          <p class="text-xs leading-snug">Ensure your mesh is water-tight (manifold) for optimal slicing precision.</p>
+        </div>
+        <div class="p-4 bg-surface-container-lowest rounded-xl border-l-4 border-tertiary-fixed shadow-sm">
+          <h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Image Note</h3>
+          <p class="text-xs leading-snug">Use high-contrast images for accurate AI depth-map extraction.</p>
+        </div>
+      </div>
+
+      <!-- What's next -->
+      <div class="mt-auto pt-8 border-t border-outline-variant/15">
+        <h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-5">What's Next</h3>
+        <div class="flex flex-col gap-5">
+          <div class="flex gap-3 items-start">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold shrink-0">01</div>
+            <div><p class="font-bold text-sm">Material Selection</p><p class="text-xs text-on-surface-variant">Choose PLA, Resin, or Carbon Fiber.</p></div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[10px] font-bold shrink-0">02</div>
+            <div><p class="font-bold text-sm">Real-time Slicing</p><p class="text-xs text-on-surface-variant">Configure layer height and infill in the cloud.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ RIGHT PANEL — Live Preview ═══ -->
+    <section class="w-full lg:w-[54%] bg-surface-container-highest relative flex flex-col overflow-hidden">
+      <div class="dot-grid absolute inset-0 opacity-20 pointer-events-none"></div>
+
+      <!-- Top controls -->
+      <div class="absolute top-6 left-6 z-20 flex flex-col gap-2">
+        <div id="preview-badge" class="bg-primary text-on-primary px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-[0.15em] uppercase">Awaiting Upload</div>
+        <div id="controls-3d" class="hidden flex gap-2">
+          <button id="btn-rotate"    title="Toggle auto-rotate" class="w-9 h-9 rounded-lg bg-surface-container-lowest shadow flex items-center justify-center hover:text-secondary transition-colors"><span class="material-symbols-outlined text-base">3d_rotation</span></button>
+          <button id="btn-reset"     title="Reset view"         class="w-9 h-9 rounded-lg bg-surface-container-lowest shadow flex items-center justify-center hover:text-secondary transition-colors"><span class="material-symbols-outlined text-base">center_focus_strong</span></button>
+          <button id="btn-wireframe" title="Toggle wireframe"   class="w-9 h-9 rounded-lg bg-surface-container-lowest shadow flex items-center justify-center hover:text-secondary transition-colors"><span class="material-symbols-outlined text-base">grid_on</span></button>
+        </div>
+      </div>
+
+      <!-- Preview canvas area -->
+      <div class="flex-grow flex items-center justify-center relative px-8 pt-24 pb-4">
+
+        <!-- Empty state -->
+        <div id="empty-state" class="flex flex-col items-center gap-4 text-center select-none">
+          <div class="w-24 h-24 rounded-full bg-surface-container-low border-2 border-dashed border-outline-variant flex items-center justify-center pulse-ring">
+            <span class="material-symbols-outlined text-4xl text-outline">view_in_ar</span>
+          </div>
+          <p class="text-sm font-semibold text-on-surface-variant">Live preview appears here</p>
+          <p class="text-xs text-outline max-w-xs">Upload STL/OBJ for an interactive 3D viewer, or JPG/PNG for image preview.</p>
+        </div>
+
+        <!-- Image preview -->
+        <div id="image-preview-wrap" class="hidden w-full h-full rounded-xl overflow-hidden shadow-2xl border border-outline-variant/20 relative bg-surface-container-low">
+          <img id="image-preview" alt="Uploaded preview" style="object-fit:contain;width:100%;height:100%"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div class="glass-panel px-3 py-2 rounded-lg border border-white/20">
+              <p class="text-[10px] text-on-surface-variant uppercase font-bold">Resolution</p>
+              <p class="font-headline font-bold text-sm" id="img-res">—</p>
+            </div>
+            <div class="glass-panel px-3 py-2 rounded-lg border border-white/20 text-right">
+              <p class="text-[10px] text-on-surface-variant uppercase font-bold">File Size</p>
+              <p class="font-headline font-bold text-sm" id="img-size-overlay">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three.js wrapper -->
+        <div id="three-wrap" class="hidden w-full h-full rounded-xl overflow-hidden shadow-2xl border border-outline-variant/20 relative">
+          <canvas id="three-canvas"></canvas>
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 glass-panel px-4 py-2 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant pointer-events-none">
+            Drag to rotate · Scroll to zoom
+          </div>
+        </div>
+
+        <!-- Loading spinner -->
+        <div id="loading-state" class="hidden flex-col items-center gap-4">
+          <div class="relative w-16 h-16">
+            <div class="absolute inset-0 rounded-full border-4 border-surface-container-low"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-secondary spin-slow"></div>
+          </div>
+          <p class="text-sm font-semibold text-on-surface-variant" id="loading-text">Parsing geometry…</p>
+        </div>
+      </div>
+
+      <!-- Bottom stats bar -->
+      <div class="p-6 bg-surface-container-low border-t border-outline-variant/10 z-10">
+        <div class="flex flex-wrap gap-4 justify-between items-center">
+          <div class="flex gap-6">
+            <div><p class="text-[10px] uppercase font-bold text-on-surface-variant mb-0.5">Triangles</p><p class="text-sm font-medium" id="stat-tris">—</p></div>
+            <div><p class="text-[10px] uppercase font-bold text-on-surface-variant mb-0.5">Volume est.</p><p class="text-sm font-medium" id="stat-vol">—</p></div>
+            <div><p class="text-[10px] uppercase font-bold text-on-surface-variant mb-0.5">File type</p><p class="text-sm font-medium" id="stat-type">—</p></div>
+          </div>
+          <button id="continue-btn"
+            class="px-7 py-3 bg-gradient-to-r from-secondary to-secondary-container text-on-secondary rounded-lg font-bold shadow-lg transition-all flex items-center gap-2 opacity-40 cursor-not-allowed"
+            disabled>
+            <span>Continue to Configure</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary-container py-6 px-6 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-white/5">
+    <p class="text-xs opacity-80">© 2024 Precision3D Printing. All rights reserved.</p>
+    <div class="flex gap-8">
+      <a class="text-xs hover:text-white transition-colors" href="#">Tech Specs</a>
+      <a class="text-xs hover:text-white transition-colors" href="#">Support</a>
+      <a class="text-xs hover:text-white transition-colors" href="#">Terms of Service</a>
+    </div>
+  </footer>
+
+  <!-- Mobile nav -->
+  <div class="fixed bottom-0 left-0 right-0 md:hidden glass-panel border-t border-outline-variant/15 flex justify-around items-center py-2 z-50">
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="index.html"><span class="material-symbols-outlined">home</span><span class="text-[10px]">Home</span></a>
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#"><span class="material-symbols-outlined">grid_view</span><span class="text-[10px]">Gallery</span></a>
+    <a class="flex flex-col items-center gap-1 text-secondary" href="create.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">add_circle</span><span class="text-[10px]">Create</span></a>
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="tracking.html"><span class="material-symbols-outlined">local_shipping</span><span class="text-[10px]">Tracking</span></a>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+  /* ── DOM refs ─────────────────────────────────────── */
+  const $ = id => document.getElementById(id);
+  const dropZone       = $('drop-zone');
+  const fileInput      = $('file-input');
+  const browseBtn      = $('browse-btn');
+  const fileCard       = $('file-card');
+  const progressBar    = $('progress-bar');
+  const progressPct    = $('progress-pct');
+  const progressLabel  = $('progress-label');
+  const removeBtn      = $('remove-btn');
+  const statsRow       = $('stats-row');
+  const previewBadge   = $('preview-badge');
+  const controls3d     = $('controls-3d');
+  const emptyState     = $('empty-state');
+  const imageWrap      = $('image-preview-wrap');
+  const imagePreview   = $('image-preview');
+  const threeWrap      = $('three-wrap');
+  const loadingState   = $('loading-state');
+  const loadingText    = $('loading-text');
+  const continueBtn    = $('continue-btn');
+
+  /* ── Three.js state ──────────────────────────────── */
+  let renderer, scene, camera, mesh, animFrame;
+  let autoRotate = true, wireframeMode = false;
+  let isDragging = false, prevMouse = {x:0,y:0};
+
+  /* ── Utilities ───────────────────────────────────── */
+  const fmtBytes = b => b < 1024 ? b+' B' : b < 1048576 ? (b/1024).toFixed(1)+' KB' : (b/1048576).toFixed(1)+' MB';
+
+  function showOnly(el) {
+    [emptyState, imageWrap, threeWrap, loadingState].forEach(e => {
+      e.classList.add('hidden'); e.classList.remove('flex');
+    });
+    if (el) { el.classList.remove('hidden'); if (el===loadingState) el.classList.add('flex'); }
+  }
+
+  function enableContinue() {
+    continueBtn.disabled = false;
+    continueBtn.classList.remove('opacity-40','cursor-not-allowed');
+    continueBtn.onclick = () => location.href = 'configure.html';
+  }
+
+  function simulateProgress(onDone) {
+    let pct = 0;
+    const labels = ['Reading file…','Parsing geometry…','Validating mesh…','Building preview…'];
+    const iv = setInterval(() => {
+      pct += Math.random()*14+4;
+      if (pct >= 100) { pct=100; clearInterval(iv); onDone(); }
+      progressBar.style.width = pct+'%';
+      progressPct.textContent = Math.floor(pct)+'%';
+      progressLabel.textContent = labels[Math.min(Math.floor(pct/26),3)];
+    }, 110);
+  }
+
+  function resetAll() {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    if (renderer)  renderer.dispose();
+    renderer=scene=camera=mesh=null;
+    fileCard.classList.add('hidden');
+    statsRow.classList.add('hidden');
+    controls3d.classList.add('hidden');
+    showOnly(emptyState);
+    previewBadge.textContent = 'Awaiting Upload';
+    ['stat-tris','stat-vol','stat-type','stat-x','stat-y','stat-z'].forEach(id => $(id).textContent='—');
+    continueBtn.disabled=true;
+    continueBtn.classList.add('opacity-40','cursor-not-allowed');
+    continueBtn.onclick=null;
+    fileInput.value='';
+  }
+
+  /* ── Handle file ─────────────────────────────────── */
+  function handleFile(file) {
+    if (!file) return;
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['stl','obj','jpg','jpeg','png'].includes(ext)) {
+      alert('Unsupported type. Use STL, OBJ, JPG or PNG.'); return;
+    }
+    // Populate card
+    $('file-name').textContent = file.name.length>32 ? file.name.slice(0,29)+'…' : file.name;
+    $('file-size').textContent = fmtBytes(file.size);
+    $('stat-type').textContent = ext.toUpperCase();
+    $('img-size-overlay').textContent = fmtBytes(file.size);
+    const badge = $('file-badge');
+    badge.textContent = ext.toUpperCase();
+    badge.className = 'text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded ' +
+      (['stl','obj'].includes(ext) ? (ext==='obj'?'badge-obj':'badge-stl') : 'badge-img');
+    $('file-icon').textContent = ['stl','obj'].includes(ext) ? 'view_in_ar' : 'image';
+    fileCard.classList.remove('hidden');
+    fileCard.classList.add('fade-in-up');
+    progressBar.style.width='0%'; progressPct.textContent='0%'; progressLabel.textContent='Starting…';
+    showOnly(loadingState);
+    previewBadge.textContent='Processing…';
+    simulateProgress(() => {
+      progressLabel.textContent='Ready ✓';
+      if (['jpg','jpeg','png'].includes(ext)) loadImagePreview(file);
+      else if (ext==='stl') loadSTL(file);
+      else loadOBJ(file);
+    });
+  }
+
+  /* ── Image preview ───────────────────────────────── */
+  function loadImagePreview(file) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      $('img-res').textContent = img.naturalWidth+'×'+img.naturalHeight+'px';
+      $('stat-x').textContent = img.naturalWidth+'px';
+      $('stat-y').textContent = img.naturalHeight+'px';
+      $('stat-z').textContent = '—'; $('stat-tris').textContent='—'; $('stat-vol').textContent='—';
+      statsRow.classList.remove('hidden'); statsRow.classList.add('fade-in-up');
+    };
+    img.src = url;
+    imagePreview.src = url;
+    showOnly(imageWrap);
+    previewBadge.textContent='Image Preview';
+    enableContinue();
+  }
+
+  /* ── STL parser ──────────────────────────────────── */
+  function parseSTL(buffer) {
+    const head = new TextDecoder().decode(new Uint8Array(buffer,0,80));
+    return head.trimStart().startsWith('solid') && buffer.byteLength > 84 && !isBinarySTL(buffer)
+      ? parseSTLAscii(new TextDecoder().decode(buffer))
+      : parseSTLBinary(buffer);
+  }
+  function isBinarySTL(buf) {
+    const v = new DataView(buf);
+    const n = v.getUint32(80,true);
+    return buf.byteLength === 84 + n*50;
+  }
+  function parseSTLBinary(buf) {
+    const v = new DataView(buf), n = v.getUint32(80,true);
+    const pos = []; let off=84;
+    for (let i=0;i<n;i++) {
+      off+=12;
+      for (let j=0;j<3;j++){ pos.push(v.getFloat32(off,true),v.getFloat32(off+4,true),v.getFloat32(off+8,true)); off+=12; }
+      off+=2;
+    }
+    return pos;
+  }
+  function parseSTLAscii(txt) {
+    const pos=[], re=/vertex\s+([\d.eE+\-]+)\s+([\d.eE+\-]+)\s+([\d.eE+\-]+)/g; let m;
+    while((m=re.exec(txt))) pos.push(+m[1],+m[2],+m[3]);
+    return pos;
+  }
+
+  /* ── OBJ parser ──────────────────────────────────── */
+  function parseOBJ(txt) {
+    const verts=[],pos=[];
+    for (const line of txt.split('\n')) {
+      const p=line.trim().split(/\s+/);
+      if (p[0]==='v') verts.push([+p[1],+p[2],+p[3]]);
+      else if (p[0]==='f') {
+        const idx=p.slice(1).map(x=>+x.split('/')[0]-1);
+        for (let i=1;i<idx.length-1;i++)
+          [0,i,i+1].forEach(j=>{ const v=verts[idx[j]]; if(v) pos.push(v[0],v[1],v[2]); });
+      }
+    }
+    return pos;
+  }
+
+  /* ── Build Three.js scene ────────────────────────── */
+  function buildThreeScene(positions) {
+    const canvas = $('three-canvas');
+    if (renderer) renderer.dispose();
+    renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setClearColor(0x000000,0);
+
+    const W = threeWrap.clientWidth||600, H = threeWrap.clientHeight||400;
+    renderer.setSize(W,H);
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(45, W/H, 0.001, 100000);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff,0.55));
+    const d1=new THREE.DirectionalLight(0xffffff,1); d1.position.set(1,2,3); scene.add(d1);
+    const d2=new THREE.DirectionalLight(0x9d4300,0.4); d2.position.set(-2,-1,-1); scene.add(d2);
+
+    // Geometry
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions),3));
+    geo.computeVertexNormals();
+    geo.computeBoundingBox();
+    geo.computeBoundingSphere();
+
+    const box=geo.boundingBox;
+    const sx=(box.max.x-box.min.x).toFixed(1);
+    const sy=(box.max.y-box.min.y).toFixed(1);
+    const sz=(box.max.z-box.min.z).toFixed(1);
+    $('stat-x').textContent=sx+' mm';
+    $('stat-y').textContent=sy+' mm';
+    $('stat-z').textContent=sz+' mm';
+    $('stat-tris').textContent=(positions.length/9).toLocaleString();
+    $('stat-vol').textContent=((+sx * +sy * +sz)/1000).toFixed(1)+' cm³';
+    statsRow.classList.remove('hidden'); statsRow.classList.add('fade-in-up');
+
+    const mat = new THREE.MeshPhongMaterial({color:0x1a2744,specular:0x9d4300,shininess:60,side:THREE.DoubleSide});
+    mesh = new THREE.Mesh(geo,mat);
+    const centre=new THREE.Vector3(); box.getCenter(centre); mesh.position.sub(centre);
+    scene.add(mesh);
+
+    const r=geo.boundingSphere.radius;
+    camera.position.set(0,0,r*2.8); camera.lookAt(0,0,0);
+
+    function tick() {
+      animFrame=requestAnimationFrame(tick);
+      if (autoRotate && !isDragging) mesh.rotation.y+=0.008;
+      renderer.render(scene,camera);
+    }
+    tick();
+
+    new ResizeObserver(()=>{
+      const W2=threeWrap.clientWidth, H2=threeWrap.clientHeight;
+      renderer.setSize(W2,H2); camera.aspect=W2/H2; camera.updateProjectionMatrix();
+    }).observe(threeWrap);
+  }
+
+  function loadSTL(file) {
+    loadingText.textContent='Parsing STL geometry…';
+    const r=new FileReader();
+    r.onload=e=>{ showOnly(threeWrap); buildThreeScene(parseSTL(e.target.result)); controls3d.classList.remove('hidden'); previewBadge.textContent='Live 3D Preview'; enableContinue(); };
+    r.readAsArrayBuffer(file);
+  }
+  function loadOBJ(file) {
+    loadingText.textContent='Parsing OBJ geometry…';
+    const r=new FileReader();
+    r.onload=e=>{ showOnly(threeWrap); buildThreeScene(parseOBJ(e.target.result)); controls3d.classList.remove('hidden'); previewBadge.textContent='Live 3D Preview'; enableContinue(); };
+    r.readAsText(file);
+  }
+
+  /* ── 3D controls ─────────────────────────────────── */
+  $('btn-rotate').onclick    = () => { autoRotate=!autoRotate; $('btn-rotate').classList.toggle('text-secondary',autoRotate); };
+  $('btn-reset').onclick     = () => { if(mesh) mesh.rotation.set(0,0,0); };
+  $('btn-wireframe').onclick = () => { if(!mesh) return; wireframeMode=!wireframeMode; mesh.material.wireframe=wireframeMode; $('btn-wireframe').classList.toggle('text-secondary',wireframeMode); };
+
+  /* ── Mouse / touch orbit ─────────────────────────── */
+  const cvs = $('three-canvas');
+  cvs.addEventListener('mousedown', e=>{ isDragging=true; prevMouse={x:e.clientX,y:e.clientY}; });
+  window.addEventListener('mouseup', ()=>isDragging=false);
+  window.addEventListener('mousemove', e=>{ if(!isDragging||!mesh) return; mesh.rotation.y+=(e.clientX-prevMouse.x)*.01; mesh.rotation.x+=(e.clientY-prevMouse.y)*.01; prevMouse={x:e.clientX,y:e.clientY}; });
+  cvs.addEventListener('touchstart', e=>{ isDragging=true; prevMouse={x:e.touches[0].clientX,y:e.touches[0].clientY}; });
+  cvs.addEventListener('touchend', ()=>isDragging=false);
+  cvs.addEventListener('touchmove', e=>{ if(!isDragging||!mesh) return; mesh.rotation.y+=(e.touches[0].clientX-prevMouse.x)*.01; mesh.rotation.x+=(e.touches[0].clientY-prevMouse.y)*.01; prevMouse={x:e.touches[0].clientX,y:e.touches[0].clientY}; e.preventDefault(); },{passive:false});
+  cvs.addEventListener('wheel', e=>{ if(camera) camera.position.z=Math.max(0.1,camera.position.z+e.deltaY*.05); e.preventDefault(); },{passive:false});
+
+  /* ── Drop zone / browse wiring ───────────────────── */
+  browseBtn.addEventListener('click', e=>{ e.stopPropagation(); fileInput.click(); });
+  dropZone.addEventListener('click', ()=>fileInput.click());
+  fileInput.addEventListener('change', ()=>{ if(fileInput.files[0]) handleFile(fileInput.files[0]); });
+  dropZone.addEventListener('dragover', e=>{ e.preventDefault(); dropZone.classList.add('drop-active'); });
+  dropZone.addEventListener('dragleave', ()=>dropZone.classList.remove('drop-active'));
+  dropZone.addEventListener('drop', e=>{ e.preventDefault(); dropZone.classList.remove('drop-active'); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  removeBtn.addEventListener('click', resetAll);
+  </script>
+</body>
+</html>

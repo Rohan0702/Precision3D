@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols (deduplicated — was loaded twice in original) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CDN with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Tailwind config must come before styles.css so the custom tokens are available -->
+  <script src="tailwind.config.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css"/>
+
+  <title>Precision3D</title>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- TopNavBar -->
+  <nav class="sticky top-0 z-50 glass-effect border-b border-outline-variant/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <span class="font-headline text-2xl font-bold tracking-tight text-primary">Precision3D</span>
+        <div class="hidden md:flex items-center gap-6">
+          <a class="text-sm font-medium hover:text-secondary transition-colors" href="index.html">Home</a>
+          <a class="text-sm font-medium hover:text-secondary transition-colors" href="allery.html">Gallery</a>
+          <a class="text-sm font-medium hover:text-secondary transition-colors" href="create.html">Create</a>
+          <a class="text-sm font-medium hover:text-secondary transition-colors" href="Tracking.html">Tracking</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center bg-surface-container-highest px-4 py-2 rounded-lg">
+          <span class="material-symbols-outlined text-outline mr-2 text-sm">search</span>
+          <input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search designs..." type="text"/>
+        </div>
+        <button class="p-2 text-on-surface hover:bg-surface-container transition-colors rounded-lg">
+          <span class="material-symbols-outlined">shopping_cart</span>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/30">
+          <img
+            alt="User Profile"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4JfhcXEoEvjp7MDJTHgCj2HAzDkgUPCkpcOthAE0QTejD9MJu6Pn721lhzmeWafXaVQmkzArzh1jJGQ_uUf7-skq28eFfOGaZoDEtnxaZdMR526M3msB57BabaDB5I3l3hyQVbx9tlLzRGVNS0i_V2S9KhcUIqJhdToomO8PId-8yiP41LOWUZDyDdB_zwx6_-LsA7WKYUq3UplVf5NSOlUpykRAi0o6_imjI8e3nU0vuahL3jzJHWaxtjUt9VO6JTti6qySZmrc"
+          />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center overflow-hidden blueprint-grid">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center py-20">
+        <div class="z-10">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-highest text-secondary text-xs font-bold uppercase tracking-widest mb-6">
+            Industrial Precision
+          </div>
+          <h1 class="font-headline text-6xl lg:text-8xl font-bold text-primary leading-[0.95] mb-8">
+            Turn your <br/><span class="text-secondary">imagination</span> <br/>into reality.
+          </h1>
+          <p class="text-xl text-on-surface-variant max-w-lg mb-10 leading-relaxed">
+            Create high-fidelity custom 3D printed gifts, architectural scale models, and unique collectibles with aerospace-grade precision.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button class="kinetic-gradient text-on-primary px-8 py-4 rounded-lg font-bold text-lg hover:shadow-lg hover:shadow-secondary/20 transition-all flex items-center gap-2">
+              Start Creating <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button class="glass-effect px-8 py-4 rounded-lg font-bold text-lg hover:bg-surface-container transition-all">
+              View Gallery
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4 pt-12">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-2xl bg-surface-container-low border border-outline-variant/20">
+                <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  alt="Detailed 3D printed architectural skyscraper model"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLk5hhCNMFqT6iefVTV-bWXfdGpuKINVUNtR5dWIET0ewkEtrrzXTIgAPs1qnJHXGsaBlbSBxNKAz-vxHYsoYiCEtBljByUZ_IapOrXFeNAh0SdBU7m96R_CXYmZIzdysB22_torIZ3cGF5_d0g25r3bA4-DtMTo3zzfkd3QvAC4092jqzteV85uDUUio-TTRJpPTu7dvpzcTMJ7u0P3DG5nooiykNhODa3PTyCBUi8nLP_TF7gSytu-n8jqjaduHZR8B2txKJatU"/>
+              </div>
+              <div class="aspect-square rounded-xl overflow-hidden shadow-2xl bg-surface-container-low border border-outline-variant/20">
+                <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  alt="Industrial robot 3D printing complex structure"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXPK-RWLN-3C5HuKpQu1aYR-QhgPTJLGcf5sDaHmp7IfkuR4lQnZDUtuskcsAHVvJSt4GhoCW9z_jkOu5Tk9C_HSFeKJ8HAtEfkxEUh1GPi8TSXVHBvCyqGFn32iZwR77OU3ActwxuI-3LztXyF0BegkwsM0ShL9kL3lm0iLSg3BIdVl795C03bpvJozj5qS18E_k2Nl6yXBanXqmgGd4IhCjWEaoQ1qHfnXkiFKKewMVnaxIVaeKNNdQ0nBdEcA1bQ_CGehiDQKE"/>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="aspect-square rounded-xl overflow-hidden shadow-2xl bg-surface-container-low border border-outline-variant/20">
+                <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  alt="Macro shot of neon colored 3D figurine"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEDILMLebtfjUntJ9Y4xdFhSGnNjDF8l6U6OuB2jT-Zsa8gkuyflmTCE1CgDe7zyGjvetRH67qutd8MzMAuI8PdwJf4s0ZFd1niwQj2D6JUEciwDHqEXETZ8gr33HJ-mmwJ_5irwBrSGUcFED4nSLN3xOja3ffZfYD61w6FQHWwpPIgtpxdQ5QA5Mv4IZj9wcGIVG8BejdTIlGCMFf5tE5slFD-HFsn60PdWr137Jzfs-JFsszHeO_Rrf7tvdOtTiJoksEwfAsvDE"/>
+              </div>
+              <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-2xl bg-surface-container-low border border-outline-variant/20">
+                <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  alt="Sleek silver architectural bridge model"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdWKPLPIxWGzON2t-CvWj0v4Y6VbskV_O9VKrtk5X9EskxctVZArXiwJ_6VU1pyO-40p8UiGxlPCrctXPyWjrvTjznquIx9s3vfimQ8YuG2-E1J_Pd44WESxbaoMxTklP1ccrkDtEgrX-GKXhACK0w57k9ZYTqV8JWMwqOWrodBsQnrO0Lg7w8WdZwFavBTPa44gsBgTY70p2-vU1FzrEhunJq_zR525jfLDlJ8-WNKPGMAlr2kHxsslAp4c9hChxVxUNik9VF75U"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+          <div>
+            <h2 class="font-headline text-4xl lg:text-5xl font-bold text-primary mb-4">The Precision Process</h2>
+            <p class="text-on-surface-variant max-w-md">Our streamlined workflow ensures your digital vision translates perfectly into the physical world.</p>
+          </div>
+          <div class="flex gap-2 h-1 bg-surface-container-highest w-full md:w-64 mb-4">
+            <div class="w-1/3 bg-secondary h-full"></div>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-12 relative">
+          <!-- Step 1 -->
+          <div class="relative p-8 bg-surface-container-lowest rounded-xl border-l-4 border-secondary shadow-sm">
+            <div class="text-secondary font-headline text-6xl font-bold opacity-10 absolute top-4 right-4 leading-none">01</div>
+            <span class="material-symbols-outlined text-4xl text-secondary mb-6">upload_file</span>
+            <h3 class="font-headline text-2xl font-bold mb-4">Upload</h3>
+            <p class="text-on-surface-variant">Drop your .STL or .OBJ files into our secure portal. Our automated engine checks for structural integrity instantly.</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="relative p-8 bg-surface-container-lowest rounded-xl border-l-4 border-primary shadow-sm">
+            <div class="text-primary font-headline text-6xl font-bold opacity-10 absolute top-4 right-4 leading-none">02</div>
+            <span class="material-symbols-outlined text-4xl text-primary mb-6">tune</span>
+            <h3 class="font-headline text-2xl font-bold mb-4">Customize</h3>
+            <p class="text-on-surface-variant">Choose from Resin, Carbon Fiber, or PLA. Select finishes from Matte Industrial to High-Gloss Neon.</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="relative p-8 bg-surface-container-lowest rounded-xl border-l-4 border-tertiary-container shadow-sm">
+            <div class="text-tertiary-container font-headline text-6xl font-bold opacity-10 absolute top-4 right-4 leading-none">03</div>
+            <span class="material-symbols-outlined text-4xl text-tertiary-container mb-6">print</span>
+            <h3 class="font-headline text-2xl font-bold mb-4">Print</h3>
+            <p class="text-on-surface-variant">Our laboratory-grade machines begin layering. Track the sub-micron progress in real-time via your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories / Bento Grid -->
+    <section class="py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="font-headline text-4xl font-bold text-primary mb-12">Expertise Categories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap-6 h-[800px] md:h-[600px]">
+          <!-- Large Feature: Figurines -->
+          <div class="md:col-span-8 md:row-span-2 group relative overflow-hidden rounded-xl bg-primary">
+            <img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+              alt="Highly detailed resin fantasy figurine with custom paint"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUb1kyS2K3GLtjjLCed_L4RldHkyN3IhzGk6N0S0Swned_gzkezUiWJh119ooMugt4C5H5tklAww-1BcMc6vqVClWjI3giEQjbBVJC5ZzMsNWchh_5bZBcyHzLEDiW2OTUNXxntSEIkF2armCQLUbeX8Vn2EltZfwYyZzCyCIJc6UqR9RqtAtTDjHuS0AfR674Rb2bzPTY8o07oTpQJiM5kJUp-_0By_EhYNvRNj804VE2IjZEE1P_ZWarBj-2c8k4H2gsothlLL4"/>
+            <div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-primary/90 to-transparent">
+              <h3 class="font-headline text-4xl font-bold text-on-primary mb-2">Custom Figurines</h3>
+              <p class="text-on-primary-container max-w-md mb-6">Ultra-detailed 4K resin prints for collectors and enthusiasts. Capturing every micro-expression.</p>
+              <button class="w-fit text-secondary font-bold flex items-center gap-2 hover:translate-x-2 transition-transform">
+                Explore Collection <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <!-- Architectural -->
+          <div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-surface-container-high">
+            <img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all"
+              alt="Clean white architectural model of a modern villa"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEG1UPvdAJ9WNQwzZXaPmyN039vRnTxRJxitKNwq0CvpJLhp8shH2h5pHdc_tTdnhJ8zf0rOJqpq7D3qFLi6mdK0EmHIY-BpyF4RaREequEaKzRXnFnJ4K0kd4uS6_aI_itz7R1HRfcu_sEj3oRV6NggIiHoC_DRqT1R0EWhPDVZu5wA69vsmuFubQIxCssdFXvGsraoX_g7zmyM7WfBADvFBj4WTvA9uMswdOsoiBfdbRI8tnX4YNffk5SOOdsZ04AlgORTXgkl4"/>
+            <div class="absolute inset-0 p-6 flex flex-col justify-end">
+              <h3 class="font-headline text-xl font-bold text-primary">Architecture</h3>
+              <p class="text-sm text-on-surface-variant">Precise scale replicas for developers.</p>
+            </div>
+          </div>
+          <!-- Industrial Parts -->
+          <div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-tertiary-container">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1531251445707-1f000e1e87d0?auto=format&fit=crop&q=80&w=600')] bg-cover opacity-40"></div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-end">
+              <h3 class="font-headline text-xl font-bold text-tertiary-fixed">Functional Parts</h3>
+              <p class="text-sm text-tertiary-fixed-dim">Carbon fiber reinforced components.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6">
+      <div class="max-w-7xl mx-auto rounded-3xl overflow-hidden relative kinetic-gradient">
+        <div class="absolute inset-0 blueprint-grid opacity-10"></div>
+        <div class="relative py-20 px-10 text-center">
+          <h2 class="font-headline text-5xl md:text-7xl font-bold text-on-primary mb-8 max-w-4xl mx-auto leading-tight">
+            Ready to manifest your 3D vision?
+          </h2>
+          <p class="text-on-primary/80 text-xl mb-12 max-w-2xl mx-auto">Join 10,000+ creators using Precision3D for high-end manufacturing and personalized gifting.</p>
+          <div class="flex flex-col sm:flex-row gap-6 justify-center">
+           <a href="/create.html"><button class="bg-primary text-on-primary px-10 py-5 rounded-lg font-bold text-xl hover:scale-105 transition-transform shadow-xl">
+              <a href="/create.html">Start Creating Now</a>
+            </button></a> 
+            <button class="bg-white/10 backdrop-blur-md border border-white/20 text-on-primary px-10 py-5 rounded-lg font-bold text-xl hover:bg-white/20 transition-all">
+              Talk to a Specialist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary pt-24 pb-12 text-on-primary-container border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-20">
+        <div class="col-span-2">
+          <span class="font-headline text-2xl font-bold text-on-primary block mb-6">Precision3D</span>
+          <p class="text-sm leading-relaxed max-w-xs">Laboratory-grade 3D printing services for innovators, architects, and collectors worldwide.</p>
+        </div>
+        <div>
+          <h4 class="text-on-primary font-bold mb-6 text-sm uppercase tracking-widest">Navigation</h4>
+          <ul class="space-y-4 text-sm">
+            <li><a class="hover:text-secondary transition-colors" href="index.html">Home</a></li>
+            <li><a class="hover:text-secondary transition-colors" href="#">Gallery</a></li>
+            <li><a class="hover:text-secondary transition-colors" href="create.html">Create</a></li>
+            <li><a class="hover:text-secondary transition-colors" href="tracking.html">Tracking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-on-primary font-bold mb-6 text-sm uppercase tracking-widest">Resources</h4>
+          <ul class="space-y-4 text-sm">
+            <li><a class="hover:text-secondary transition-colors" href="#">Tech Specs</a></li>
+            <li><a class="hover:text-secondary transition-colors" href="#">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-on-primary font-bold mb-6 text-sm uppercase tracking-widest">Legal</h4>
+          <ul class="space-y-4 text-sm">
+            <li><a class="hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
+            <li><a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-on-primary font-bold mb-6 text-sm uppercase tracking-widest">Contact</h4>
+          <div class="text-sm space-y-2">
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="224a474e4e4d62525047414b514b4d4c11460c5647414a">[email&#160;protected]</a></p>
+            <p>+1 (555) 3D-PRINT</p>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+        <p>© 2024 Precision3D Printing. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a class="hover:text-on-primary" href="#">Instagram</a>
+          <a class="hover:text-on-primary" href="#">LinkedIn</a>
+          <a class="hover:text-on-primary" href="#">X / Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Nav Bar (Mobile Only) -->
+  <div class="fixed bottom-0 left-0 right-0 md:hidden glass-effect border-t border-outline-variant/10 px-6 py-4 flex justify-between items-center z-50">
+    <div class="flex flex-col items-center gap-1 text-secondary">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+      <span class="text-[10px] font-bold">Home</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-on-surface-variant">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span class="text-[10px] font-medium">Gallery</span>
+    </div>
+    <div class="flex flex-col items-center -mt-8">
+      <div class="kinetic-gradient p-3 rounded-full shadow-lg text-on-primary mb-1">
+        <span class="material-symbols-outlined text-3xl">add_circle</span>
+      </div>
+      <span class="text-[10px] font-medium text-on-surface-variant">Create</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-on-surface-variant">
+      <span class="material-symbols-outlined">local_shipping</span>
+      <span class="text-[10px] font-medium text-on-surface-variant">Tracking</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-on-surface-variant">
+      <span class="material-symbols-outlined">person</span>
+      <span class="text-[1

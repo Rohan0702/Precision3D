@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Profile | Precision3D</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    @keyframes fade-up  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pop-in   { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+    .fade-up  { animation: fade-up .4s ease forwards; }
+    .pop-in   { animation: pop-in .35s ease forwards; }
+    .stagger-1 { animation-delay:.05s; opacity:0 }
+    .stagger-2 { animation-delay:.1s;  opacity:0 }
+    .stagger-3 { animation-delay:.15s; opacity:0 }
+    .stagger-4 { animation-delay:.2s;  opacity:0 }
+
+    .nav-tab { transition: color .2s, border-color .2s; }
+    .nav-tab.active { color:#9d4300; border-bottom-color:#9d4300; }
+    .nav-tab:not(.active) { border-bottom-color:transparent; color:#45474c; }
+
+    .stat-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(11,28,48,.08); }
+    .stat-card { transition: transform .2s, box-shadow .2s; }
+
+    .input-field:focus { outline:none; box-shadow:0 0 0 2px rgba(157,67,0,.3); }
+    .input-field { transition: box-shadow .2s; }
+
+    #toast { transform:translateY(80px); opacity:0; transition: all .3s ease; }
+    #toast.show { transform:translateY(0); opacity:1; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Nav -->
+  <nav class="sticky top-0 z-50 glass-panel border-b border-outline-variant/15 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <a href="index.html" class="font-headline text-xl font-bold tracking-tight text-primary hover:text-secondary transition-colors">Precision3D</a>
+      <div class="hidden md:flex items-center gap-6">
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="#">Gallery</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="create.html">Create</a>
+        <a class="text-sm font-medium text-on-surface hover:text-secondary transition-colors" href="tracking.html">Tracking</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- Avatar in nav -->
+      <div class="w-9 h-9 rounded-full kinetic-gradient flex items-center justify-center text-white text-xs font-bold shadow-md cursor-pointer" id="nav-avatar" onclick="document.getElementById('profile-section').scrollIntoView({behavior:'smooth'})">
+        <span id="nav-initials">??</span>
+      </div>
+      <button onclick="handleLogout()" class="hidden md:flex items-center gap-1.5 text-xs font-bold text-on-surface-variant hover:text-error transition-colors px-3 py-2 rounded-lg hover:bg-error-container/20">
+        <span class="material-symbols-outlined text-base">logout</span> Sign Out
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 w-full">
+
+    <!-- ── Profile hero ── -->
+    <div id="profile-section" class="relative rounded-2xl overflow-hidden mb-8 fade-up">
+      <!-- Cover banner -->
+      <div class="h-36 kinetic-gradient relative">
+        <div class="absolute inset-0 blueprint-grid opacity-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+      </div>
+
+      <!-- Avatar + info strip -->
+      <div class="bg-surface-container-lowest px-8 pb-6 border border-outline-variant/10 rounded-b-2xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-10">
+          <!-- Big avatar -->
+          <div class="flex items-end gap-5">
+            <div class="w-20 h-20 rounded-2xl kinetic-gradient flex items-center justify-center text-white text-2xl font-bold shadow-xl border-4 border-surface-container-lowest shrink-0" id="big-avatar">??</div>
+            <div class="mb-1">
+              <h1 class="font-headline text-2xl font-bold text-primary" id="profile-name">Loading…</h1>
+              <p class="text-sm text-on-surface-variant" id="profile-role-email">—</p>
+            </div>
+          </div>
+          <!-- Action buttons -->
+          <div class="flex gap-3 mb-1">
+            <button onclick="showTab('settings')" class="flex items-center gap-1.5 px-4 py-2.5 bg-surface-container-high rounded-xl text-sm font-semibold text-primary hover:bg-surface-container-highest transition-colors">
+              <span class="material-symbols-outlined text-base">edit</span> Edit Profile
+            </button>
+            <button onclick="handleLogout()" class="flex items-center gap-1.5 px-4 py-2.5 border border-outline-variant rounded-xl text-sm font-semibold text-on-surface-variant hover:bg-error-container/20 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-base">logout</span> Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 md:grid-cols-5 gap-3 mt-6" id="stats-strip">
+          <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+            <p class="font-headline font-bold text-xl text-primary" id="stat-orders">3</p>
+            <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mt-0.5">Orders</p>
+          </div>
+          <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+            <p class="font-headline font-bold text-xl text-primary">2</p>
+            <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mt-0.5">Active</p>
+          </div>
+          <div class="stat-card bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+            <p class="font-headline font-bold text-xl text-primary">$460</p>
+            <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mt-0.5">Spent</p>
+          </div>
+          <div class="stat-card hidden md:block bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+            <p class="font-headline font-bold text-xl text-primary" id="stat-joined">—</p>
+            <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mt-0.5">Joined</p>
+          </div>
+          <div class="stat-card hidden md:block bg-surface-container-low rounded-xl p-4 text-center border border-outline-variant/10">
+            <p class="font-headline font-bold text-xl text-secondary">Pro</p>
+            <p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant mt-0.5">Plan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab nav ── -->
+    <div class="flex border-b border-outline-variant/20 mb-8 fade-up stagger-1 gap-6">
+      <button onclick="showTab('overview')" id="tab-overview"  class="nav-tab active pb-3 text-sm font-bold border-b-2">Overview</button>
+      <button onclick="showTab('orders')"   id="tab-orders"    class="nav-tab pb-3 text-sm font-bold border-b-2">My Orders</button>
+      <button onclick="showTab('settings')" id="tab-settings"  class="nav-tab pb-3 text-sm font-bold border-b-2">Settings</button>
+    </div>
+
+    <!-- ── OVERVIEW TAB ── -->
+    <div id="tab-content-overview" class="space-y-6">
+
+      <!-- Welcome card -->
+      <div class="bg-primary rounded-2xl p-7 relative overflow-hidden fade-up stagger-2">
+        <div class="absolute inset-0 blueprint-grid opacity-10 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start gap-4">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-on-primary-container mb-2">Active Session</p>
+            <h2 class="font-headline text-2xl font-bold text-white mb-1">Hello, <span id="welcome-name">there</span>!</h2>
+            <p class="text-on-primary-container text-sm opacity-80">Your manufacturing dashboard is live. You have <strong class="text-secondary-container">1 order printing</strong> right now.</p>
+          </div>
+          <a href="create.html" class="shrink-0 px-5 py-3 bg-secondary-container text-on-secondary-container rounded-xl text-sm font-bold flex items-center gap-2 hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-base">add</span> New Order
+          </a>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden fade-up stagger-3">
+        <div class="px-6 py-4 border-b border-outline-variant/10 flex justify-between items-center">
+          <h3 class="font-headline font-bold text-primary">Recent Orders</h3>
+          <button onclick="showTab('orders')" class="text-xs font-bold text-secondary hover:underline">View all →</button>
+        </div>
+        <div id="recent-orders" class="divide-y divide-outline-variant/10"></div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 fade-up stagger-4">
+        <a href="create.html" class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all text-center group">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-2 block">upload_file</span>
+          <p class="text-xs font-bold">Upload File</p>
+        </a>
+        <a href="tracking.html" class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all text-center group">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-2 block">local_shipping</span>
+          <p class="text-xs font-bold">Track Order</p>
+        </a>
+        <a href="configure.html" class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all text-center group">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-2 block">tune</span>
+          <p class="text-xs font-bold">Configure</p>
+        </a>
+        <button onclick="showTab('settings')" class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all text-center group">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-2 block">settings</span>
+          <p class="text-xs font-bold">Settings</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── ORDERS TAB ── -->
+    <div id="tab-content-orders" class="hidden space-y-4">
+      <div id="all-orders-list" class="space-y-3"></div>
+    </div>
+
+    <!-- ── SETTINGS TAB ── -->
+    <div id="tab-content-settings" class="hidden">
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Edit profile -->
+        <div class="bg-surface-container-lowest p-7 rounded-2xl border border-outline-variant/10 space-y-5">
+          <h3 class="font-headline font-bold text-primary text-lg mb-1">Edit Profile</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">First Name</label>
+              <input id="edit-first" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm" type="text"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Last Name</label>
+              <input id="edit-last" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm" type="text"/>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Email</label>
+            <input id="edit-email" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm" type="email" readonly/>
+            <p class="text-[10px] text-on-surface-variant">Email cannot be changed.</p>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Role</label>
+            <select id="edit-role" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm">
+              <option>Engineer</option><option>Architect</option><option>Designer</option><option>Researcher</option><option>Hobbyist</option>
+            </select>
+          </div>
+          <button onclick="saveProfile()" class="w-full py-3 kinetic-gradient text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">save</span> Save Changes
+          </button>
+        </div>
+
+        <!-- Security -->
+        <div class="bg-surface-container-lowest p-7 rounded-2xl border border-outline-variant/10 space-y-5">
+          <h3 class="font-headline font-bold text-primary text-lg mb-1">Security</h3>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">New Password</label>
+            <input id="new-pw" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm" type="password" placeholder="Min. 6 characters"/>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Confirm Password</label>
+            <input id="confirm-pw" class="input-field w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm" type="password" placeholder="Repeat password"/>
+          </div>
+          <p id="pw-match-err" class="text-xs text-error hidden">Passwords do not match.</p>
+          <button onclick="changePassword()" class="w-full py-3 bg-primary text-on-primary font-bold rounded-xl text-sm flex items-center justify-center gap-2 hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-base">lock_reset</span> Update Password
+          </button>
+
+          <!-- Danger zone -->
+          <div class="pt-5 mt-5 border-t border-outline-variant/15">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-error mb-3">Danger Zone</p>
+            <button onclick="confirmDelete()" class="w-full py-3 border border-error/30 text-error font-bold rounded-xl text-sm hover:bg-error-container/20 transition-colors flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-base">delete_forever</span> Delete Account
+            </button>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="md:col-span-2 bg-surface-container-lowest p-7 rounded-2xl border border-outline-variant/10">
+          <h3 class="font-headline font-bold text-primary text-lg mb-5">Preferences</h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <label class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+              <div><p class="text-sm font-semibold">Email Notifications</p><p class="text-xs text-on-surface-variant">Order updates via email</p></div>
+              <input type="checkbox" id="pref-email" checked class="w-4 h-4 text-secondary rounded"/>
+            </label>
+            <label class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+              <div><p class="text-sm font-semibold">Layer Alerts</p><p class="text-xs text-on-surface-variant">Notify at milestones</p></div>
+              <input type="checkbox" id="pref-layer" class="w-4 h-4 text-secondary rounded"/>
+            </label>
+            <label class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+              <div><p class="text-sm font-semibold">Marketing Emails</p><p class="text-xs text-on-surface-variant">New features & offers</p></div>
+              <input type="checkbox" id="pref-mkt" class="w-4 h-4 text-secondary rounded"/>
+            </label>
+          </div>
+          <button onclick="savePrefs()" class="mt-4 px-6 py-2.5 bg-surface-container-high text-primary font-semibold rounded-xl text-sm hover:bg-surface-container-highest transition-colors">
+            Save Preferences
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary-container py-8 px-6 mt-16 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-white/5">
+    <p class="text-xs opacity-80">© 2024 Precision3D Printing. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a class="text-xs hover:text-white transition-colors" href="#">Tech Specs</a>
+      <a class="text-xs hover:text-white transition-colors" href="#">Support</a>
+      <a class="text-xs hover:text-white transition-colors" href="#">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Mobile nav -->
+  <div class="fixed bottom-0 left-0 right-0 md:hidden glass-panel border-t border-outline-variant/15 flex justify-around items-center py-2 z-50">
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="index.html"><span class="material-symbols-outlined">home</span><span class="text-[10px]">Home</span></a>
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="create.html"><span class="material-symbols-outlined">add_circle</span><span class="text-[10px]">Create</span></a>
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="tracking.html"><span class="material-symbols-outlined">local_shipping</span><span class="text-[10px]">Tracking</span></a>
+    <a class="flex flex-col items-center gap-1 text-secondary" href="profile.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">account_circle</span><span class="text-[10px]">Profile</span></a>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 glass-panel px-5 py-3 rounded-full border border-outline-variant/20 flex items-center gap-2 shadow-xl z-50 text-sm font-semibold">
+    <span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings:'FILL' 1;">check_circle</span>
+    <span id="toast-msg">Saved!</span>
+  </div>
+
+  <script>
+  /* ══════════════════════════════════════════════════
+     Precision3D — profile.html
+     Reads session from localStorage / sessionStorage
+  ══════════════════════════════════════════════════ */
+
+  const $ = id => document.getElementById(id);
+
+  /* ── Get session ────────────────────────────────── */
+  function getSession() {
+    try {
+      const raw = localStorage.getItem('p3d_session') || sessionStorage.getItem('p3d_session');
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+
+  const session = getSession();
+  if (!session || !session.loggedIn) {
+    window.location.href = 'login.html';
+  }
+
+  /* ── Sample orders ──────────────────────────────── */
+  const SAMPLE_ORDERS = [
+    { id:'P3D-8829-0X', name:'Titanium Engine Valve', status:'Printing',   date:'Oct 18, 2024', price:'$149.00', material:'Titanium SLM',    icon:'precision_manufacturing', color:'text-secondary' },
+    { id:'P3D-9999-ZZ', name:'Aero Duct Model',       status:'Quality Check', date:'Oct 15, 2024', price:'$89.00',  material:'Resin Elite',  icon:'verified_user',           color:'text-on-tertiary-fixed-variant' },
+    { id:'P3D-1234-AB', name:'Propeller Blade V2',    status:'Delivered',  date:'Sep 12, 2024', price:'$220.00', material:'Carbon Fiber PLA', icon:'local_shipping',          color:'text-on-surface-variant' },
+  ];
+
+  const STATUS_COLORS = {
+    'Printing':      'bg-secondary text-white',
+    'Quality Check': 'bg-surface-container-highest text-primary',
+    'Delivered':     'bg-tertiary-fixed text-on-tertiary-fixed',
+    'Verifying':     'bg-primary-fixed text-primary',
+  };
+
+  /* ── Populate UI ────────────────────────────────── */
+  function initProfile() {
+    const s = session;
+    const fullName = `${s.firstName} ${s.lastName}`;
+    const initials = s.avatar || (s.firstName[0] + s.lastName[0]).toUpperCase();
+
+    // Nav + hero
+    $('nav-initials').textContent    = initials;
+    $('big-avatar').textContent      = initials;
+    $('profile-name').textContent    = fullName;
+    $('profile-role-email').textContent = (s.role || 'Engineer') + ' · ' + s.email;
+    $('welcome-name').textContent    = s.firstName;
+    $('stat-joined').textContent     = s.joined || '—';
+
+    // Settings fields
+    $('edit-first').value  = s.firstName;
+    $('edit-last').value   = s.lastName;
+    $('edit-email').value  = s.email;
+    $('edit-role').value   = s.role || 'Engineer';
+
+    // Recent orders (overview tab — show 2)
+    buildOrderList($('recent-orders'), SAMPLE_ORDERS.slice(0,2), true);
+    // Full orders list
+    buildOrderList($('all-orders-list'), SAMPLE_ORDERS, false);
+  }
+
+  function buildOrderList(container, orders, compact) {
+    container.innerHTML = '';
+    orders.forEach(o => {
+      const div = document.createElement('div');
+      div.className = compact
+        ? 'flex items-center gap-4 px-6 py-4 hover:bg-surface-container-low transition-colors cursor-pointer group'
+        : 'bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-secondary/20 transition-colors cursor-pointer';
+      div.onclick = () => window.location.href = 'tracking.html';
+
+      const badge = STATUS_COLORS[o.status] || 'bg-surface-container text-primary';
+
+      div.innerHTML = `
+        <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined ${o.color} text-lg">${o.icon}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm text-primary group-hover:text-secondary transition-colors truncate">${o.name}</p>
+          <p class="text-xs text-on-surface-variant">${o.material} · ${o.date}</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full ${badge}">${o.status}</span>
+          <span class="font-headline font-bold text-sm text-primary">${o.price}</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-base">chevron_right</span>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  /* ── Tab switching ──────────────────────────────── */
+  function showTab(tab) {
+    ['overview','orders','settings'].forEach(t => {
+      $('tab-content-'+t).classList.add('hidden');
+      const btn = $('tab-'+t);
+      btn.classList.remove('active');
+      btn.classList.add('text-on-surface-variant');
+    });
+    $('tab-content-'+tab).classList.remove('hidden');
+    $('tab-'+tab).classList.add('active');
+    $('tab-'+tab).classList.remove('text-on-surface-variant');
+  }
+
+  /* ── Save profile ───────────────────────────────── */
+  function saveProfile() {
+    const first = $('edit-first').value.trim();
+    const last  = $('edit-last').value.trim();
+    const role  = $('edit-role').value;
+    if (!first || !last) { showToast('Please fill in all fields.', true); return; }
+
+    // Update session
+    session.firstName = first;
+    session.lastName  = last;
+    session.role      = role;
+    session.avatar    = (first[0]+last[0]).toUpperCase();
+
+    const storage = localStorage.getItem('p3d_session') ? localStorage : sessionStorage;
+    storage.setItem('p3d_session', JSON.stringify(session));
+
+    // Update registered users store
+    try {
+      const users = JSON.parse(localStorage.getItem('p3d_users') || '{}');
+      if (users[session.email]) {
+        users[session.email].firstName = first;
+        users[session.email].lastName  = last;
+        users[session.email].role      = role;
+        users[session.email].avatar    = session.avatar;
+        localStorage.setItem('p3d_users', JSON.stringify(users));
+      }
+    } catch {}
+
+    initProfile();
+    showToast('Profile updated successfully!');
+  }
+
+  /* ── Change password ────────────────────────────── */
+  function changePassword() {
+    const pw1 = $('new-pw').value;
+    const pw2 = $('confirm-pw').value;
+    $('pw-match-err').classList.add('hidden');
+    if (pw1.length < 6) { showToast('Password must be at least 6 characters.', true); return; }
+    if (pw1 !== pw2)    { $('pw-match-err').classList.remove('hidden'); return; }
+
+    try {
+      const users = JSON.parse(localStorage.getItem('p3d_users') || '{}');
+      if (users[session.email]) { users[session.email].password = pw1; localStorage.setItem('p3d_users', JSON.stringify(users)); }
+    } catch {}
+
+    $('new-pw').value = ''; $('confirm-pw').value = '';
+    showToast('Password changed successfully!');
+  }
+
+  /* ── Save preferences ───────────────────────────── */
+  function savePrefs() {
+    const prefs = { email: $('pref-email').checked, layer: $('pref-layer').checked, mkt: $('pref-mkt').checked };
+    session.prefs = prefs;
+    const storage = localStorage.getItem('p3d_session') ? localStorage : sessionStorage;
+    storage.setItem('p3d_session', JSON.stringify(session));
+    showToast('Preferences saved!');
+  }
+
+  /* ── Delete account ─────────────────────────────── */
+  function confirmDelete() {
+    if (!confirm('Are you sure you want to delete your account? This cannot be undone.')) return;
+    try {
+      const users = JSON.parse(localStorage.getItem('p3d_users') || '{}');
+      delete users[session.email];
+      localStorage.setItem('p3d_users', JSON.stringify(users));
+    } catch {}
+    localStorage.removeItem('p3d_session');
+    sessionStorage.removeItem('p3d_session');
+    window.location.href = 'login.html';
+  }
+
+  /* ── Logout ─────────────────────────────────────── */
+  function handleLogout() {
+    localStorage.removeItem('p3d_session');
+    sessionStorage.removeItem('p3d_session');
+    window.location.href = 'login.html';
+  }
+
+  /* ── Toast ──────────────────────────────────────── */
+  let toastTimer;
+  function showToast(msg, isError) {
+    const t = $('toast'), m = $('toast-msg');
+    m.textContent = msg;
+    t.querySelector('span').className = `material-symbols-outlined text-base ${isError ? 'text-error' : 'text-secondary'}`;
+    t.querySelector('span').textContent = isError ? 'error' : 'check_circle';
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── Init ───────────────────────────────────────── */
+  initProfile();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* ============================================================
+   styles.css — Precision3D custom styles
+   All Tailwind utility classes live in index.html.
+   This file contains only non-Tailwind custom rules.
+   ============================================================ */
+
+/* ---------- Material Symbols ---------- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass-effect {
+  backdrop-filter: blur(16px);
+  background: rgba(211, 228, 254, 0.4);
+  border: 1px solid rgba(197, 198, 205, 0.15);
+}
+
+/* ---------- Brand gradient ---------- */
+.kinetic-gradient {
+  background: linear-gradient(135deg, #9d4300 0%, #fd761a 100%);
+}
+
+/* ---------- Glass panel (used on configure page) ---------- */
+.glass-panel {
+  background: rgba(211, 228, 254, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- Hero bleed (used on configure page) ---------- */
+.hero-bleed {
+  margin-right: -5rem;
+}
+
+/* ---------- Blueprint dot-grid background ---------- */
+.blueprint-grid {
+  background-image: radial-gradient(#c5c6cd 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}

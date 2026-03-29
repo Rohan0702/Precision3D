@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Sign In | Precision3D</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    @keyframes fade-up   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes shake     { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+    @keyframes spin-slow { to{transform:rotate(360deg)} }
+    @keyframes grid-pan  { from{background-position:0 0} to{background-position:32px 32px} }
+
+    .fade-up     { animation: fade-up .5s ease forwards; }
+    .shake       { animation: shake .4s ease; }
+    .spin-slow   { animation: spin-slow 6s linear infinite; }
+
+    .industrial-grid {
+      background-image: radial-gradient(circle, #d3e4fe 1px, transparent 1px);
+      background-size: 32px 32px;
+      animation: grid-pan 8s linear infinite;
+    }
+
+    /* Input focus ring */
+    .input-field:focus { box-shadow: 0 0 0 2px rgba(157,67,0,.3); outline: none; }
+    .input-field       { transition: background .2s, box-shadow .2s; }
+
+    /* Error state */
+    .input-error { box-shadow: 0 0 0 2px rgba(186,26,26,.4) !important; }
+
+    /* Password strength bar */
+    .strength-bar div { transition: width .4s ease, background .3s; }
+
+    /* Loader spinner in button */
+    #btn-spinner { display:none; }
+    #btn-spinner.show { display:inline-block; }
+
+    /* Left panel decorative rings */
+    .ring1 { animation: spin-slow 10s linear infinite; }
+    .ring2 { animation: spin-slow 14s linear infinite reverse; }
+
+    /* Social button hover */
+    .social-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(11,28,48,.1); }
+    .social-btn { transition: transform .2s, box-shadow .2s; }
+
+    /* Success overlay */
+    #success-overlay { display:none; }
+    #success-overlay.show { display:flex; }
+
+    /* Floating label effect */
+    .float-label { transition: all .2s ease; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col industrial-grid">
+
+  <!-- Minimal header -->
+  <header class="h-16 flex items-center px-6 md:px-12 justify-between fade-up">
+    <a href="index.html" class="flex items-center gap-2 group">
+      <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1;">precision_manufacturing</span>
+      <span class="font-headline font-extrabold text-xl tracking-tighter text-primary group-hover:text-secondary transition-colors">Precision3D</span>
+    </a>
+    <div class="hidden md:flex gap-6 items-center">
+      <a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Tech Specs</a>
+      <a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Support</a>
+      <a class="text-xs font-bold bg-surface-container-highest px-4 py-2 rounded-full hover:bg-surface-container transition-colors" href="index.html">← Back to Site</a>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-[1080px] grid md:grid-cols-2 rounded-2xl overflow-hidden shadow-[0_32px_64px_rgba(11,28,48,0.12)] fade-up" style="animation-delay:.1s">
+
+      <!-- ══ LEFT: Brand panel ══ -->
+      <div class="hidden md:flex flex-col justify-between p-12 bg-primary-container relative overflow-hidden">
+        <!-- BG image -->
+        <div class="absolute inset-0 opacity-15">
+          <img class="w-full h-full object-cover" alt="3D printer nozzle"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsZVqKXQlWFTEUJrzO5pfWmflsJb6Ttrlc53tIIuAugpJ8d7rGBaIUm_p_ekD-NWl5578CXvW9ylBUI1WTw1u67EVN2EhwDxECOMNxutLyYKGDuvACJCaRRDpBy3QRw_KKNJzD3JtDp1UwSo8QnfyXaQkQzQyc9J_98EAW5hprgj87TuzXoXf3nITzkCfeR2g_icLsjtDmnk5kaN8-i558vNY4pezrB8mtjyYgm4pu1nowGE9kBNZwSoqe9uAHXpBjVq1Bl4tBHgQ"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary/85 to-primary/40"></div>
+
+        <!-- Decorative rings -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full border border-white/5 ring1"></div>
+        <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full border border-white/8 ring2"></div>
+        <div class="absolute -right-24 bottom-1/3 w-80 h-80 rounded-full border border-white/5 ring1" style="animation-duration:16s"></div>
+
+        <!-- Top content -->
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-secondary-container mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+            Industrial Platform
+          </div>
+          <h2 class="font-headline text-4xl font-bold text-white leading-tight mb-4">
+            Forge Your<br/><span class="text-secondary-container">Vision</span> into Reality
+          </h2>
+          <p class="text-on-primary-container text-sm leading-relaxed max-w-xs opacity-80">
+            Access our laboratory-grade additive manufacturing suite. Precision at every micron, from concept to component.
+          </p>
+        </div>
+
+        <!-- Feature list -->
+        <div class="relative z-10 flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 shrink-0">
+              <span class="material-symbols-outlined text-secondary-container text-lg">deployed_code</span>
+            </div>
+            <div>
+              <p class="text-white text-sm font-semibold">Industrial Fidelity</p>
+              <p class="text-on-primary-container text-xs opacity-70">High-resolution SLA &amp; SLS printing</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 shrink-0">
+              <span class="material-symbols-outlined text-secondary-container text-lg">verified_user</span>
+            </div>
+            <div>
+              <p class="text-white text-sm font-semibold">Material Certified</p>
+              <p class="text-on-primary-container text-xs opacity-70">Aerospace &amp; medical grade polymers</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 shrink-0">
+              <span class="material-symbols-outlined text-secondary-container text-lg">bolt</span>
+            </div>
+            <div>
+              <p class="text-white text-sm font-semibold">Real-time Tracking</p>
+              <p class="text-on-primary-container text-xs opacity-70">Layer-by-layer live dashboard</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- User count -->
+        <div class="relative z-10 flex items-center gap-3 mt-2">
+          <div class="flex -space-x-2">
+            <div class="w-7 h-7 rounded-full bg-secondary-container border-2 border-primary-container text-[9px] font-bold text-on-secondary-container flex items-center justify-center">JK</div>
+            <div class="w-7 h-7 rounded-full bg-tertiary-fixed border-2 border-primary-container text-[9px] font-bold text-on-tertiary-fixed flex items-center justify-center">AR</div>
+            <div class="w-7 h-7 rounded-full bg-primary-fixed border-2 border-primary-container text-[9px] font-bold text-primary flex items-center justify-center">+</div>
+          </div>
+          <p class="text-xs text-on-primary-container opacity-70">10,000+ engineers already onboard</p>
+        </div>
+      </div>
+
+      <!-- ══ RIGHT: Form panel ══ -->
+      <div class="p-8 md:p-12 flex flex-col justify-center bg-surface-container-lowest relative">
+
+        <!-- Tab switcher: Sign In / Register -->
+        <div class="flex bg-surface-container-high rounded-xl p-1 mb-8 gap-1">
+          <button id="tab-signin" onclick="switchTab('signin')"
+            class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all bg-surface-container-lowest text-primary shadow-sm">
+            Sign In
+          </button>
+          <button id="tab-register" onclick="switchTab('register')"
+            class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all text-on-surface-variant hover:text-primary">
+            Register
+          </button>
+        </div>
+
+        <!-- ── SIGN IN FORM ── -->
+        <div id="form-signin">
+          <div class="mb-7">
+            <h1 class="font-headline text-2xl font-bold text-primary mb-1">Welcome back</h1>
+            <p class="text-on-surface-variant text-sm">Sign in to manage your blueprints and orders.</p>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Email -->
+            <div class="space-y-1.5">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Email Address</label>
+              <div class="relative group">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl group-focus-within:text-secondary transition-colors">mail</span>
+                <input id="signin-email" type="email"
+                  class="input-field w-full bg-surface-container-low border-none rounded-lg py-3.5 pl-11 pr-4 text-sm"
+                  placeholder="engineer@precision3d.tech"/>
+              </div>
+              <p id="email-err" class="text-xs text-error hidden">Please enter a valid email.</p>
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-end">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Password</label>
+                <button type="button" onclick="showForgot()" class="text-xs font-medium text-secondary hover:underline underline-offset-4">Forgot Password?</button>
+              </div>
+              <div class="relative group">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl group-focus-within:text-secondary transition-colors">lock</span>
+                <input id="signin-password" type="password"
+                  class="input-field w-full bg-surface-container-low border-none rounded-lg py-3.5 pl-11 pr-12 text-sm"
+                  placeholder="••••••••••••"/>
+                <button type="button" id="toggle-pw" onclick="togglePassword('signin-password','toggle-pw')"
+                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-xl">visibility</span>
+                </button>
+              </div>
+              <p id="pw-err" class="text-xs text-error hidden">Password must be at least 6 characters.</p>
+            </div>
+
+            <!-- Remember me -->
+            <div class="flex items-center gap-3">
+              <input id="remember" type="checkbox" class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary/20 cursor-pointer"/>
+              <label for="remember" class="text-sm text-on-surface-variant cursor-pointer select-none">Remember this device for 30 days</label>
+            </div>
+
+            <!-- General error -->
+            <div id="signin-general-err" class="hidden p-3 bg-error-container rounded-lg border border-error/20 flex items-center gap-2">
+              <span class="material-symbols-outlined text-error text-base">error</span>
+              <p class="text-xs text-error font-medium" id="signin-general-err-text">Invalid credentials.</p>
+            </div>
+
+            <!-- Submit -->
+            <button id="signin-btn" onclick="handleSignIn()"
+              class="w-full kinetic-gradient text-white font-bold py-4 rounded-lg shadow-lg shadow-secondary/20 hover:shadow-secondary/40 transition-all flex items-center justify-center gap-2 group">
+              <span id="signin-btn-text">Sign In to Dashboard</span>
+              <svg id="btn-spinner" class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+              </svg>
+              <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" id="signin-arrow">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="relative my-6 text-center">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant/30"></div></div>
+            <span class="relative px-4 bg-surface-container-lowest text-[10px] font-bold text-outline uppercase tracking-widest">Or continue with</span>
+          </div>
+
+          <!-- Google -->
+          <button onclick="handleGoogle()" class="social-btn w-full flex items-center justify-center gap-3 py-3.5 px-4 bg-white border border-outline-variant/40 rounded-xl text-sm font-semibold text-on-surface hover:bg-surface-container-lowest">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <p class="mt-6 text-center text-sm text-on-surface-variant">
+            New here? <button onclick="switchTab('register')" class="text-secondary font-bold hover:underline underline-offset-4 ml-1">Create account</button>
+          </p>
+        </div>
+
+        <!-- ── REGISTER FORM ── -->
+        <div id="form-register" class="hidden">
+          <div class="mb-7">
+            <h1 class="font-headline text-2xl font-bold text-primary mb-1">Create Account</h1>
+            <p class="text-on-surface-variant text-sm">Join 10,000+ engineers on Precision3D.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">First Name</label>
+                <input id="reg-first" type="text" class="input-field w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-sm" placeholder="John"/>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Last Name</label>
+                <input id="reg-last" type="text" class="input-field w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-sm" placeholder="Doe"/>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Email Address</label>
+              <div class="relative group">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl group-focus-within:text-secondary transition-colors">mail</span>
+                <input id="reg-email" type="email" class="input-field w-full bg-surface-container-low border-none rounded-lg py-3.5 pl-11 pr-4 text-sm" placeholder="you@example.com"/>
+              </div>
+              <p id="reg-email-err" class="text-xs text-error hidden">Email already registered or invalid.</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Password</label>
+              <div class="relative group">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl group-focus-within:text-secondary transition-colors">lock</span>
+                <input id="reg-password" type="password" oninput="checkStrength(this.value)"
+                  class="input-field w-full bg-surface-container-low border-none rounded-lg py-3.5 pl-11 pr-12 text-sm" placeholder="Min. 6 characters"/>
+                <button type="button" onclick="togglePassword('reg-password','toggle-reg-pw')"
+                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+                  <span id="toggle-reg-pw" class="material-symbols-outlined text-xl">visibility</span>
+                </button>
+              </div>
+              <!-- Strength bar -->
+              <div id="strength-wrap" class="hidden">
+                <div class="flex gap-1 mt-1.5">
+                  <div class="strength-bar flex-1 h-1 rounded-full bg-surface-container-highest overflow-hidden"><div id="s1" class="h-full w-0 rounded-full"></div></div>
+                  <div class="strength-bar flex-1 h-1 rounded-full bg-surface-container-highest overflow-hidden"><div id="s2" class="h-full w-0 rounded-full"></div></div>
+                  <div class="strength-bar flex-1 h-1 rounded-full bg-surface-container-highest overflow-hidden"><div id="s3" class="h-full w-0 rounded-full"></div></div>
+                  <div class="strength-bar flex-1 h-1 rounded-full bg-surface-container-highest overflow-hidden"><div id="s4" class="h-full w-0 rounded-full"></div></div>
+                </div>
+                <p id="strength-label" class="text-[10px] font-bold mt-1 text-on-surface-variant"></p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Role (Optional)</label>
+              <select id="reg-role" class="input-field w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-sm text-on-surface">
+                <option value="">Select your role</option>
+                <option value="Engineer">Engineer</option>
+                <option value="Architect">Architect</option>
+                <option value="Designer">Designer</option>
+                <option value="Researcher">Researcher</option>
+                <option value="Hobbyist">Hobbyist</option>
+              </select>
+            </div>
+
+            <div id="reg-general-err" class="hidden p-3 bg-error-container rounded-lg flex items-center gap-2">
+              <span class="material-symbols-outlined text-error text-base">error</span>
+              <p class="text-xs text-error font-medium" id="reg-err-text"></p>
+            </div>
+
+            <button id="reg-btn" onclick="handleRegister()"
+              class="w-full kinetic-gradient text-white font-bold py-4 rounded-xl shadow-lg shadow-secondary/20 hover:shadow-secondary/40 transition-all flex items-center justify-center gap-2">
+              <span>Create My Account</span>
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+          </div>
+
+          <p class="mt-5 text-center text-sm text-on-surface-variant">
+            Already have an account? <button onclick="switchTab('signin')" class="text-secondary font-bold hover:underline underline-offset-4 ml-1">Sign in</button>
+          </p>
+        </div>
+
+        <!-- ── FORGOT PASSWORD PANEL ── -->
+        <div id="form-forgot" class="hidden">
+          <button onclick="switchTab('signin')" class="flex items-center gap-1 text-xs text-on-surface-variant hover:text-primary mb-6 transition-colors">
+            <span class="material-symbols-outlined text-base">arrow_back</span> Back to Sign In
+          </button>
+          <h1 class="font-headline text-2xl font-bold text-primary mb-1">Reset Password</h1>
+          <p class="text-on-surface-variant text-sm mb-6">Enter your email and we'll send a reset link.</p>
+          <div class="space-y-1.5 mb-5">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Email Address</label>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl">mail</span>
+              <input id="forgot-email" type="email" class="input-field w-full bg-surface-container-low border-none rounded-lg py-3.5 pl-11 pr-4 text-sm" placeholder="engineer@precision3d.tech"/>
+            </div>
+          </div>
+          <div id="forgot-success" class="hidden p-3 bg-tertiary-fixed/20 rounded-lg border border-tertiary-fixed/40 flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-on-tertiary-fixed-variant text-base" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            <p class="text-xs font-medium text-on-tertiary-fixed-variant">Reset link sent! Check your inbox.</p>
+          </div>
+          <button onclick="handleForgot()" class="w-full kinetic-gradient text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+            Send Reset Link <span class="material-symbols-outlined text-lg">send</span>
+          </button>
+        </div>
+
+        <!-- ── SUCCESS OVERLAY ── -->
+        <div id="success-overlay" class="absolute inset-0 bg-surface-container-lowest flex flex-col items-center justify-center gap-4 rounded-r-2xl z-20">
+          <div class="w-16 h-16 rounded-full kinetic-gradient flex items-center justify-center shadow-xl shadow-secondary/30">
+            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings:'FILL' 1;">check</span>
+          </div>
+          <h2 class="font-headline text-2xl font-bold text-primary text-center">Welcome back!</h2>
+          <p class="text-sm text-on-surface-variant text-center max-w-xs" id="success-msg">Redirecting to your dashboard…</p>
+          <div class="flex items-center gap-2 mt-2">
+            <div class="w-2 h-2 rounded-full bg-secondary animate-bounce" style="animation-delay:0ms"></div>
+            <div class="w-2 h-2 rounded-full bg-secondary animate-bounce" style="animation-delay:150ms"></div>
+            <div class="w-2 h-2 rounded-full bg-secondary animate-bounce" style="animation-delay:300ms"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo credentials hint -->
+    <div class="fixed bottom-4 right-4 glass-panel px-4 py-3 rounded-xl border border-outline-variant/20 text-xs text-on-surface-variant max-w-xs shadow-lg fade-up" style="animation-delay:.3s" id="demo-hint">
+      <p class="font-bold text-primary mb-1">💡 Demo credentials</p>
+      <p>Email: <span class="font-mono text-secondary">demo@precision3d.tech</span></p>
+      <p>Password: <span class="font-mono text-secondary">demo123</span></p>
+      <button onclick="this.parentElement.remove()" class="absolute top-2 right-2 text-outline hover:text-primary">✕</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-outline-variant/10 bg-surface-container-lowest/60">
+    <p class="text-xs text-on-surface-variant">© 2024 Precision3D Printing. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Terms</a>
+      <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Privacy</a>
+      <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Support</a>
+    </div>
+  </footer>
+
+  <script>
+  /* ══════════════════════════════════════════════════
+     Precision3D — login.html  Authentication JS
+     Uses localStorage for session persistence.
+     Connected to: profile.html, nav avatar on all pages
+  ══════════════════════════════════════════════════ */
+
+  const $ = id => document.getElementById(id);
+
+  /* ── Demo + registered users store ─────────────── */
+  const DEMO_USERS = {
+    'demo@precision3d.tech': { password:'demo123', firstName:'Alex', lastName:'Rivera', role:'Engineer', avatar:'AR', joined:'Jan 2024' },
+    'admin@precision3d.tech':{ password:'admin123', firstName:'Jane', lastName:'Kim',   role:'Architect', avatar:'JK', joined:'Mar 2023' },
+  };
+
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem('p3d_users') || '{}'); } catch { return {}; }
+  }
+  function saveUsers(u) { localStorage.setItem('p3d_users', JSON.stringify(u)); }
+  function getAllUsers() { return { ...DEMO_USERS, ...getUsers() }; }
+
+  /* ── Session helpers ────────────────────────────── */
+  function saveSession(user, remember) {
+    const session = { ...user, email: user.email, loggedIn: true, ts: Date.now() };
+    if (remember) {
+      localStorage.setItem('p3d_session', JSON.stringify(session));
+    } else {
+      sessionStorage.setItem('p3d_session', JSON.stringify(session));
+    }
+  }
+
+  // Redirect if already logged in
+  function checkAlreadyLoggedIn() {
+    const s = localStorage.getItem('p3d_session') || sessionStorage.getItem('p3d_session');
+    if (s) {
+      try {
+        const sess = JSON.parse(s);
+        if (sess.loggedIn) { window.location.href = 'profile.html'; }
+      } catch {}
+    }
+  }
+  checkAlreadyLoggedIn();
+
+  /* ── Tab switch ─────────────────────────────────── */
+  function switchTab(tab) {
+    $('form-signin').classList.add('hidden');
+    $('form-register').classList.add('hidden');
+    $('form-forgot').classList.add('hidden');
+    $('tab-signin').className   = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all text-on-surface-variant hover:text-primary';
+    $('tab-register').className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all text-on-surface-variant hover:text-primary';
+
+    if (tab === 'signin') {
+      $('form-signin').classList.remove('hidden');
+      $('tab-signin').className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all bg-surface-container-lowest text-primary shadow-sm';
+    } else if (tab === 'register') {
+      $('form-register').classList.remove('hidden');
+      $('tab-register').className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all bg-surface-container-lowest text-primary shadow-sm';
+    } else if (tab === 'forgot') {
+      $('form-forgot').classList.remove('hidden');
+    }
+  }
+  function showForgot() { switchTab('forgot'); }
+
+  /* ── Validate email ─────────────────────────────── */
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  /* ── Toggle password visibility ─────────────────── */
+  function togglePassword(inputId, btnId) {
+    const input = $(inputId), btn = $(btnId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      btn.textContent = 'visibility';
+    }
+  }
+
+  /* ── Password strength ──────────────────────────── */
+  function checkStrength(pw) {
+    const wrap = $('strength-wrap');
+    if (!pw) { wrap.classList.add('hidden'); return; }
+    wrap.classList.remove('hidden');
+
+    let score = 0;
+    if (pw.length >= 6)  score++;
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+    const colors = ['#ba1a1a','#fd761a','#9d4300','#28a094'];
+    const labels = ['Weak','Fair','Good','Strong'];
+    const bars = ['s1','s2','s3','s4'];
+
+    bars.forEach((id, i) => {
+      const el = $(id);
+      if (i < score) { el.style.width='100%'; el.style.background=colors[score-1]; }
+      else           { el.style.width='0%'; }
+    });
+    $('strength-label').textContent = labels[score - 1] || '';
+    $('strength-label').style.color = colors[score - 1] || '#45474c';
+  }
+
+  /* ── Sign In ────────────────────────────────────── */
+  function handleSignIn() {
+    const email = $('signin-email').value.trim().toLowerCase();
+    const pw    = $('signin-password').value;
+    const remember = $('remember').checked;
+
+    // Clear errors
+    $('email-err').classList.add('hidden');
+    $('pw-err').classList.add('hidden');
+    $('signin-general-err').classList.add('hidden');
+    $('signin-email').classList.remove('input-error');
+    $('signin-password').classList.remove('input-error');
+
+    let valid = true;
+    if (!isValidEmail(email)) {
+      $('email-err').classList.remove('hidden');
+      $('signin-email').classList.add('input-error');
+      $('signin-email').classList.add('shake');
+      setTimeout(() => $('signin-email').classList.remove('shake'), 400);
+      valid = false;
+    }
+    if (pw.length < 6) {
+      $('pw-err').classList.remove('hidden');
+      $('signin-password').classList.add('input-error');
+      valid = false;
+    }
+    if (!valid) return;
+
+    // Loading state
+    setLoading(true);
+
+    setTimeout(() => {
+      const users = getAllUsers();
+      const user = users[email];
+
+      if (!user || user.password !== pw) {
+        setLoading(false);
+        $('signin-general-err').classList.remove('hidden');
+        $('signin-general-err-text').textContent = 'Incorrect email or password. Try: demo@precision3d.tech / demo123';
+        $('form-signin').classList.add('shake');
+        setTimeout(() => $('form-signin').classList.remove('shake'), 400);
+        return;
+      }
+
+      // Success — save session
+      const sessionUser = { email, firstName: user.firstName, lastName: user.lastName, role: user.role || 'Engineer', avatar: user.avatar || (user.firstName[0]+user.lastName[0]).toUpperCase(), joined: user.joined || 'Recently' };
+      saveSession(sessionUser, remember);
+
+      setLoading(false);
+      showSuccess(`Welcome back, ${user.firstName}! Redirecting…`);
+      setTimeout(() => window.location.href = 'profile.html', 1800);
+    }, 1200);
+  }
+
+  function setLoading(on) {
+    const btn = $('signin-btn');
+    const txt = $('signin-btn-text');
+    const arr = $('signin-arrow');
+    const spn = $('btn-spinner');
+    if (on) {
+      btn.disabled = true; btn.classList.add('opacity-70');
+      txt.textContent = 'Verifying…'; arr.style.display='none'; spn.classList.add('show');
+    } else {
+      btn.disabled = false; btn.classList.remove('opacity-70');
+      txt.textContent = 'Sign In to Dashboard'; arr.style.display=''; spn.classList.remove('show');
+    }
+  }
+
+  /* ── Register ────────────────────────────────────── */
+  function handleRegister() {
+    const first = $('reg-first').value.trim();
+    const last  = $('reg-last').value.trim();
+    const email = $('reg-email').value.trim().toLowerCase();
+    const pw    = $('reg-password').value;
+    const role  = $('reg-role').value || 'Engineer';
+
+    $('reg-email-err').classList.add('hidden');
+    $('reg-general-err').classList.add('hidden');
+
+    if (!first || !last) { $('reg-err-text').textContent='Please enter your full name.'; $('reg-general-err').classList.remove('hidden'); return; }
+    if (!isValidEmail(email)) { $('reg-email-err').classList.remove('hidden'); return; }
+    if (pw.length < 6) { $('reg-err-text').textContent='Password must be at least 6 characters.'; $('reg-general-err').classList.remove('hidden'); return; }
+
+    const users = getAllUsers();
+    if (users[email]) { $('reg-email-err').textContent='This email is already registered.'; $('reg-email-err').classList.remove('hidden'); return; }
+
+    // Save new user
+    const newUser = { password: pw, firstName: first, lastName: last, role, avatar: (first[0]+last[0]).toUpperCase(), joined: new Date().toLocaleDateString('en-US',{month:'short',year:'numeric'}) };
+    const registered = getUsers();
+    registered[email] = newUser;
+    saveUsers(registered);
+
+    // Auto sign in
+    const sessionUser = { email, ...newUser };
+    saveSession(sessionUser, true);
+
+    showSuccess(`Account created! Welcome, ${first}!`);
+    setTimeout(() => window.location.href = 'profile.html', 1800);
+  }
+
+  /* ── Forgot password ─────────────────────────────── */
+  function handleForgot() {
+    const email = $('forgot-email').value.trim();
+    if (!isValidEmail(email)) { $('forgot-email').classList.add('input-error'); return; }
+    $('forgot-email').classList.remove('input-error');
+    $('forgot-success').classList.remove('hidden');
+    setTimeout(() => switchTab('signin'), 3000);
+  }
+
+  /* ── Google OAuth simulation ─────────────────────── */
+  function handleGoogle() {
+    const googleUser = { email:'google.user@gmail.com', firstName:'Google', lastName:'User', role:'Engineer', avatar:'GU', joined:'Today', password:'__google__' };
+    const registered = getUsers();
+    if (!registered[googleUser.email]) {
+      registered[googleUser.email] = googleUser;
+      saveUsers(registered);
+    }
+    saveSession(googleUser, true);
+    showSuccess('Google sign-in successful! Welcome!');
+    setTimeout(() => window.location.href = 'profile.html', 1800);
+  }
+
+  /* ── Show success overlay ────────────────────────── */
+  function showSuccess(msg) {
+    $('success-msg').textContent = msg;
+    $('success-overlay').classList.add('show');
+  }
+  </script>
+</body>
+</html>
